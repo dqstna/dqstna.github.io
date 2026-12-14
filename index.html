@@ -1,46 +1,273 @@
-index_html
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My SCST1133 E-Portfolio</title>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E-Portfolio | Damia Qistina</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <header>
-    <h1>Your Name</h1>
-    <p>SCST1133 Data Engineering Ecosystem</p>
-    <nav>
-      <a href="#about">About</a>
-      <a href="#work">Selected Work</a>
-      <a href="#reflection">Reflection</a>
-    </nav>
+
+  <!-- Navigation -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="#" class="brand">E-Portfolio <span class="badge">DATA ENG</span></a>
+      <nav class="nav-links">
+        <a href="#profile">Profile</a>
+        <a href="#journey">Journey</a>
+        <a href="#courses">Courses</a>
+        <a href="#artifacts">Artifacts</a>
+        <a href="#reflections">Reflections</a>
+      </nav>
+    </div>
   </header>
 
-  <main>
-    <section id="about">
-      <h2>Professional Profile</h2>
-      <p>Write a short professional introduction here.</p>
+  <main class="container">
+
+    <!-- Hero & Profile Section -->
+    <section id="profile" class="hero-grid">
+      <div class="hero-main card">
+        <div class="pill-group">
+          <span class="pill">Bachelor of Computer Science (Data Engineering) with Honours</span>
+          <span class="pill">2026/2027 Cohort</span>
+        </div>
+        <h1>DAMIA QISTINA</h1>
+        <p class="subtitle">DATA ENGINEERING UNDERGRADUATE • UNIVERSITI TEKNOLOGI MALAYSIA (UTM)</p>
+        <p class="bio">
+          I am currently pursuing a Bachelor of Computer Science (Data Engineering) with Honours at Universiti Teknologi Malaysia (UTM). I am actively strengthening my core programming skills, exploring data management concepts, and learning how to build efficient data pipelines and analytics workflows.
+        </p>
+        <blockquote class="life-quote">
+          “Consistency matters more to me than intensity.”
+        </blockquote>
+        <div class="action-buttons">
+          <a href="https://github.com/dqstna" target="_blank" class="btn btn-primary">GitHub</a>
+          <a href="https://www.linkedin.com/in/damia-qistina-43826634b" target="_blank" class="btn btn-outline">LinkedIn</a>
+          <a href="mailto:damia.qistina@graduate.utm.my" class="btn btn-outline">Email Me</a>
+        </div>
+      </div>
+
+      <!-- Sidebar Widget: Photo + Live GitHub Stats + Quote -->
+      <aside class="hero-sidebar">
+        <div class="card profile-photo-card">
+          <!-- Replace src with your actual image file name, e.g., src="profile.jpg" -->
+          <img src="https://via.placeholder.com/400x400/E6E2D6/4A5D4E?text=Damia+Qistina" alt="Damia Qistina" class="profile-img" />
+          <p class="caption">JOHOR BAHRU, JOHOR • UTM</p>
+        </div>
+
+        <div class="card widget-card">
+          <div class="widget-header">
+            <span class="status-dot"></span>
+            <span id="live-date">Loading date...</span>
+          </div>
+          <div class="github-stats">
+            <div class="stat-box">
+              <strong id="gh-repos">-</strong>
+              <span>Repos</span>
+            </div>
+            <div class="stat-box">
+              <strong id="gh-followers">-</strong>
+              <span>Followers</span>
+            </div>
+            <div class="stat-box">
+              <strong>Live</strong>
+              <span>GitHub Sync</span>
+            </div>
+          </div>
+          <div class="daily-quote">
+            <p id="quote-text">"I'm learning quietly, but I'm moving forward."</p>
+            <span id="quote-author">— Anonymous</span>
+          </div>
+        </div>
+      </aside>
     </section>
 
-    <section id="work">
-      <h2>Selected Work</h2>
-      <article>
-        <h3>Design Thinking and Figma</h3>
-        <img src="images/project-screenshot.png"
-             alt="Screenshot of my Figma prototype">
-        <p>Explain the artifact and your contribution.</p>
-      </article>
+    <!-- Education & Tech Stack -->
+    <section id="journey" class="section">
+      <div class="section-header">
+        <span class="eyebrow">BACKGROUND & TOOLKIT</span>
+        <h2>Education & Tech Stack</h2>
+      </div>
+
+      <div class="grid-3">
+        <div class="card edu-card">
+          <span class="year-tag">MARCH 2023 – FEBRUARY 2025</span>
+          <h3>Sijil Pelajaran Malaysia (SPM)</h3>
+          <p>Pure Science Stream • MRSM Tun Ghafar Baba</p>
+        </div>
+        <div class="card edu-card">
+          <span class="year-tag">JUNE 2025 – MAY 2026</span>
+          <h3>Matriculation Programme</h3>
+          <p>Pure Science (1-Year Programme) • Kolej Matrikulasi Negeri Sembilan</p>
+        </div>
+        <div class="card edu-card active-edu">
+          <span class="year-tag">OCT 2026 – PRESENT</span>
+          <h3>Bachelor of Computer Science</h3>
+          <p>Data Engineering with Honours • Universiti Teknologi Malaysia (UTM), Johor Bahru</p>
+        </div>
+      </div>
+
+      <div class="card skills-banner">
+        <div>
+          <span class="eyebrow">FAMILIAR WITH (BASICS)</span>
+          <div class="skill-tags" style="margin-top: 0.5rem;">
+            <span>C++</span>
+            <span>HTML5</span>
+            <span>Git</span>
+            <span>GitHub</span>
+          </div>
+        </div>
+        <div style="margin-top: 0.75rem;">
+          <span class="eyebrow">CURRENTLY EXPLORING</span>
+          <div class="skill-tags" style="margin-top: 0.5rem;">
+            <span>Python</span>
+            <span>SQL (MySQL)</span>
+            <span>Cloud Computing</span>
+            <span>Data Processing & Pipelines</span>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <section id="reflection">
-      <h2>Course Reflection</h2>
-      <p>Explain what you learned and what you would improve.</p>
+    <!-- Ongoing Courses & Past Semesters -->
+    <section id="courses" class="section">
+      <div class="section-header">
+        <span class="eyebrow">ACADEMIC TRACKER • 2026/2027</span>
+        <h2>Current Course Subjects</h2>
+      </div>
+
+      <div class="grid-3">
+        <div class="card course-card">
+          <span class="course-code">SCSC1013-01</span>
+          <h3>Computer System and Organization</h3>
+        </div>
+        <div class="card course-card">
+          <span class="course-code">SCSE1013-07</span>
+          <h3>Fundamental Programming Concepts</h3>
+        </div>
+        <div class="card course-card">
+          <span class="course-code">SCSS1013-03</span>
+          <h3>Discrete Structure</h3>
+        </div>
+        <div class="card course-card">
+          <span class="course-code">SCST1053-03</span>
+          <h3>Introduction to Cloud Computing</h3>
+        </div>
+        <div class="card course-card">
+          <span class="course-code">SCST1133-01</span>
+          <h3>Data Engineering Ecosystem</h3>
+        </div>
+        <div class="card course-card">
+          <span class="course-code">ULRS1122-24</span>
+          <h3>Malaysian Nation-State Aspiration</h3>
+        </div>
+      </div>
+
+      <!-- Semester Accordions -->
+      <div class="accordion-group">
+        <div class="accordion-item">
+          <button class="accordion-header">
+            <span>Semester 1 (2026/2027) — Current Focus</span>
+            <span class="icon">+</span>
+          </button>
+          <div class="accordion-content">
+            <p>Building core programming fundamentals, discrete mathematics, computer architecture, cloud computing basics, and understanding the end-to-end data engineering ecosystem.</p>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-header">
+            <span>Upcoming Semesters — Academic Roadmap</span>
+            <span class="icon">+</span>
+          </button>
+          <div class="accordion-content">
+            <p>Expanding into Python, relational databases (SQL), data structures & algorithms, and hands-on data pipeline projects.</p>
+          </div>
+        </div>
+      </div>
     </section>
+
+    <!-- Filterable Course Artifacts -->
+    <section id="artifacts" class="section">
+      <div class="section-header flex-between">
+        <div>
+          <span class="eyebrow">SELECTED WORK & EVIDENCE</span>
+          <h2>Course Artifacts & Deliverables</h2>
+        </div>
+        <div class="filter-bar">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="design">Design & Figma</button>
+          <button class="filter-btn" data-filter="industry">Industry</button>
+          <button class="filter-btn" data-filter="data">Data & Cloud</button>
+        </div>
+      </div>
+
+      <div class="grid-3" id="artifacts-grid">
+        <article class="card artifact-card" data-category="design">
+          <div class="artifact-thumb">Design Thinking & Figma</div>
+          <span class="tag">DESIGN & FIGMA</span>
+          <h3>User-Centered Prototype</h3>
+          <p>Identified a real user problem, structured a practical solution, and built interactive wireframes in Figma.</p>
+          <a href="#" class="text-link">View Deliverable →</a>
+        </article>
+
+        <article class="card artifact-card" data-category="industry">
+          <div class="artifact-thumb">Industry Talks & Visit</div>
+          <span class="tag">INDUSTRY INSIGHTS</span>
+          <h3>Industry Talks & Field Visit</h3>
+          <p>Connected classroom concepts in data engineering and cloud computing to real-world organizational workflows.</p>
+          <a href="#" class="text-link">Read Report →</a>
+        </article>
+
+        <article class="card artifact-card" data-category="data">
+          <div class="artifact-thumb">Data Lifecycle Case Study</div>
+          <span class="tag">SCST1133 • DATA</span>
+          <h3>Data Engineering Lifecycle</h3>
+          <p>Explained how raw data moves across ingestion, storage, transformation, and serving to generate actionable insights.</p>
+          <a href="#" class="text-link">Watch & Read →</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- Reflections & Synthesis -->
+    <section id="reflections" class="section">
+      <div class="section-header">
+        <span class="eyebrow">LEARNING SYNTHESIS</span>
+        <h2>Reflections & Next Steps</h2>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <span class="tag">REFLECTION 01</span>
+          <h3>Core Programming & System Organization</h3>
+          <p>Practicing C++ alongside Computer System and Organization has strengthened my logical thinking and helped me understand how software interacts with hardware.</p>
+        </div>
+        <div class="card">
+          <span class="tag">REFLECTION 02</span>
+          <h3>Data Management & Cloud Foundations</h3>
+          <p>Exploring the Data Engineering Ecosystem and Cloud Computing reinforced how scalable infrastructure and clean data pipelines power modern analytics.</p>
+        </div>
+        <div class="card">
+          <span class="tag">KEY TAKEAWAYS</span>
+          <h3>Connecting Theory to Industry</h3>
+          <p>Gained a clearer view of how data engineers collaborate across teams to transform raw information into reliable insights.</p>
+        </div>
+        <div class="card">
+          <span class="tag">FUTURE GOALS</span>
+          <h3>Next Steps in Python & SQL</h3>
+          <p>Focused on mastering Python and SQL while building hands-on data processing projects throughout my degree at UTM.</p>
+        </div>
+      </div>
+    </section>
+
   </main>
 
-  <footer><p>© 2026 Your Name</p></footer>
+  <footer class="footer">
+    <p>Damia Qistina • Bachelor of Computer Science (Data Engineering) with Honours, UTM</p>
+    <p class="footer-meta">Still learning. Still growing. Still becoming.</p>
+  </footer>
+
+  <script src="script.js"></script>
 </body>
 </html>
