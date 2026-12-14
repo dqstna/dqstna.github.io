@@ -21,7 +21,7 @@ This repository contains **WORK-IN-PROGRESS CLOSED SOURCE CODE** published stric
 ---
 
 ## 🚧 LIVE DEMO:
-⏳ *Coming soon — currently under construction!* *(Or link your preview: [https://your-preview-link.com])*
+⏳ *Coming soon — currently under construction!* 
 
 ## 📩 CONTACT & INQUIRIES:
 For permissions, licensing, or hiring opportunities:
