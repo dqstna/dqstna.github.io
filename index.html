@@ -1,39 +1,73 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>E-Portfolio | Damia Qistina</title>
+  <title>Damia Qistina | Computer Science (Data Engineering) E-Portfolio</title>
+  <meta name="description" content="Academic & Data Engineering E-Portfolio by Damia Qistina, UTM." />
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
   <link rel="stylesheet" href="style.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Fraunces"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            ink: {
+              DEFAULT: '#1E242B',
+              muted: '#4B5563',
+              subtle: '#6B7280'
+            },
+            berry: {
+              soft: '#FDF2F6',
+              petal: '#F3D4E0',
+              DEFAULT: '#9D3B5E',
+              deep: '#782646',
+            },
+            plum: {
+              soft: '#F4F0FA',
+              petal: '#DDD1F0',
+              deep: '#56318C',
+            },
+            mint: {
+              soft: '#ECF8F3',
+              petal: '#C6E8DA',
+              deep: '#1F634B',
+            },
+            peach: {
+              soft: '#FFF4EE',
+              petal: '#F8D8C6',
+              deep: '#B8542A',
+            },
+            sky: {
+              soft: '#EEF6FC',
+              petal: '#CBE1F4',
+              deep: '#235784',
+            }
+          }
+        }
+      }
+    }
+  </script>
 </head>
-<body>
+<body class="bg-white text-ink antialiased selection:bg-berry-soft selection:text-berry-deep">
 
-  <!-- Decorative Ambient Background Blobs -->
-  <div class="bg-orb orb-1"></div>
-  <div class="bg-orb orb-2"></div>
-  <div class="bg-orb orb-3"></div>
+  <!-- Top Reading Progress Bar -->
+  <div class="fixed top-0 left-0 right-0 z-50 h-1 bg-slate-100">
+    <div id="readingProgress" class="h-full w-0 bg-gradient-to-r from-berry-deep via-plum-deep to-mint-deep transition-[width] duration-100"></div>
+  </div>
 
-  <!-- Full-Width Sticky Navbar -->
-  <header class="navbar">
-    <div class="nav-container">
-      <a href="#" class="brand">
-        <span class="brand-icon"><i data-lucide="sparkles"></i></span>
-        E-Portfolio <span class="badge">DATA ENG</span>
-      </a>
-      <nav class="nav-links">
-        <a href="#profile"><i data-lucide="user"></i> Profile</a>
-        <a href="#journey"><i data-lucide="compass"></i> Journey</a>
-        <a href="#courses"><i data-lucide="book-open"></i> Courses</a>
-        <a href="#artifacts"><i data-lucide="folder-kanban"></i> Artifacts</a>
-        <a href="#reflections"><i data-lucide="feather"></i> Reflections</a>
-      </nav>
-    </div>
-  </header>
-
-  <main class="container">
-
-    <!-- Full-Screen Hero Section
+  <!-- Full-Width Sticky Glass Navigation -->
+  <header class="sticky top-1 z-40 border-b border-slate-200/80 bg-white/95 backdrop-blur-md">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-
