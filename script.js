@@ -1,4 +1,9 @@
 document.addEventListener("DOMContentLoaded", () => {
+  // Initialize Lucide Icons
+  if (window.lucide) {
+    lucide.createIcons();
+  }
+
   // 1. Display Current Date
   const dateEl = document.getElementById("live-date");
   const today = new Date();
@@ -44,22 +49,4 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // 5. Artifact Category Filter
   const filterBtns = document.querySelectorAll(".filter-btn");
-  const artifactCards = document.querySelectorAll(".artifact-card");
-
-  filterBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      filterBtns.forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-
-      const filter = btn.getAttribute("data-filter");
-      artifactCards.forEach((card) => {
-        const category = card.getAttribute("data-category");
-        if (filter === "all" || filter === category) {
-          card.style.display = "block";
-        } else {
-          card.style.display = "none";
-        }
-      });
-    });
-  });
-});
+  const artifactCards = document
