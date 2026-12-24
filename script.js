@@ -379,6 +379,151 @@ document.addEventListener("DOMContentLoaded", () => {
   } else {
     revealEls.forEach((el) => el.classList.add("is-visible"));
   }
+
+  // 10. Dark & Light Mode Toggle (Saved in localStorage)
+  const themeToggleBtn = document.getElementById("themeToggleBtn");
+  const themeIconSun = document.getElementById("themeIconSun");
+  const themeIconMoon = document.getElementById("themeIconMoon");
+  const themeLabel = document.getElementById("themeLabel");
+
+  function applyTheme(isDark) {
+    document.documentElement.classList.toggle("dark", isDark);
+    if (themeIconSun) themeIconSun.classList.toggle("hidden", !isDark);
+    if (themeIconMoon) themeIconMoon.classList.toggle("hidden", isDark);
+    if (themeLabel) themeLabel.textContent = isDark ? "Light" : "Dark";
+  }
+
+  const savedTheme = localStorage.getItem("portfolio-theme");
+  const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+  applyTheme(savedTheme ? savedTheme === "dark" : prefersDark);
+
+  if (themeToggleBtn) {
+    themeToggleBtn.addEventListener("click", () => {
+      const nextIsDark = !document.documentElement.classList.contains("dark");
+      applyTheme(nextIsDark);
+      localStorage.setItem("portfolio-theme", nextIsDark ? "dark" : "light");
+    });
+  }
+
+  // 11. Live Data-Pipeline Constellation Canvas & Cursor Spotlight
+  const canvas = document.getElementById("constellationCanvas");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+  if (canvas && canvas.getContext) {
+    const ctx = canvas.getContext("2d");
+    let width = (canvas.width = window.innerWidth);
+    let height = (canvas.height = window.innerHeight);
+
+    const palette = ["#9d174d", "#5b21b6", "#059669", "#d97706"];
+    const nodeCount = Math.min(38, Math.floor((width * height) / 34000));
+    const maxLinkDist = 145;
+    const cursorLinkDist = 175;
+
+    const pointer = { x: -9999, y: -9999, active: false };
+
+    const nodes = Array.from({ length: nodeCount }, (_, i) => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      vx: (Math.random() - 0.5) * 0.45,
+      vy: (Math.random() - 0.5) * 0.45,
+      r: 2 + Math.random() * 1.6,
+      color: palette[i % palette.length]
+    }));
+
+    window.addEventListener("resize", () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    });
+
+    if (finePointer) {
+      window.addEventListener(
+        "pointermove",
+        (e) => {
+          pointer.x = e.clientX;
+          pointer.y = e.clientY;
+          pointer.active = true;
+
+          document.documentElement.style.setProperty("--spot-x", `${((e.clientX / width) * 100).toFixed(1)}%`);
+          document.documentElement.style.setProperty("--spot-y", `${((e.clientY / height) * 100).toFixed(1)}%`);
+        },
+        { passive: true }
+      );
+
+      window.addEventListener("pointerleave", () => {
+        pointer.active = false;
+      });
+    }
+
+    function drawFrame() {
+      ctx.clearRect(0, 0, width, height);
+      const isDark = document.documentElement.classList.contains("dark");
+
+      for (let i = 0; i < nodes.length; i++) {
+        const a = nodes[i];
+
+        if (!reducedMotion) {
+          a.x += a.vx;
+          a.y += a.vy;
+          if (a.x <= 0 || a.x >= width) a.vx *= -1;
+          if (a.y <= 0 || a.y >= height) a.vy *= -1;
+        }
+
+        // Connect nearby nodes (Data Pipeline edges)
+        for (let j = i + 1; j < nodes.length; j++) {
+          const b = nodes[j];
+          const dx = a.x - b.x;
+          const dy = a.y - b.y;
+          const dist = Math.hypot(dx, dy);
+
+          if (dist < maxLinkDist) {
+            const alpha = (1 - dist / maxLinkDist) * (isDark ? 0.28 : 0.18);
+            ctx.beginPath();
+            ctx.strokeStyle = isDark
+              ? `rgba(167, 139, 250, ${alpha.toFixed(3)})`
+              : `rgba(91, 33, 182, ${alpha.toFixed(3)})`;
+            ctx.lineWidth = 1;
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.stroke();
+          }
+        }
+
+        // Connect nodes to mouse cursor
+        if (pointer.active) {
+          const cdx = a.x - pointer.x;
+          const cdy = a.y - pointer.y;
+          const cdist = Math.hypot(cdx, cdy);
+
+          if (cdist < cursorLinkDist) {
+            const alpha = (1 - cdist / cursorLinkDist) * (isDark ? 0.45 : 0.32);
+            ctx.beginPath();
+            ctx.strokeStyle = isDark
+              ? `rgba(244, 114, 182, ${alpha.toFixed(3)})`
+              : `rgba(157, 23, 77, ${alpha.toFixed(3)})`;
+            ctx.lineWidth = 1.15;
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(pointer.x, pointer.y);
+            ctx.stroke();
+          }
+        }
+
+        // Draw node point
+        ctx.beginPath();
+        ctx.fillStyle = a.color;
+        ctx.globalAlpha = isDark ? 0.75 : 0.55;
+        ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.globalAlpha = 1;
+      }
+
+      if (!reducedMotion) {
+        requestAnimationFrame(drawFrame);
+      }
+    }
+
+    drawFrame();
+  }
 });
 
 // Global Functions for Modals & Course Detail Views
