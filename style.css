@@ -6,6 +6,8 @@
   --sage-deep: #065f46;
   --berry-deep: #9d174d;
   --plum-deep: #5b21b6;
+  --spot-x: 50%;
+  --spot-y: 25%;
 }
 
 * {
@@ -20,49 +22,39 @@ body {
 }
 
 /* =========================================================
-   EDITORIAL AMBIENT STAGE & BLOBS
+   DATA ENGINEERING BLUEPRINT & CONSTELLATION BACKDROP
    ========================================================= */
 .editorial-stage {
   position: fixed;
   inset: 0;
   pointer-events: none;
-  z-index: -2;
+  z-index: -3;
   background:
-    radial-gradient(circle at 18% 12%, rgba(251, 207, 232, 0.28), transparent 45%),
-    radial-gradient(circle at 85% 22%, rgba(221, 214, 254, 0.25), transparent 45%),
-    linear-gradient(180deg, #ffffff 0%, #fafafa 60%, #f8fafc 100%);
+    radial-gradient(circle 520px at var(--spot-x) var(--spot-y), rgba(157, 23, 77, 0.08), transparent 65%),
+    radial-gradient(circle 360px at var(--spot-x) var(--spot-y), rgba(91, 33, 182, 0.07), transparent 55%),
+    linear-gradient(180deg, #ffffff 0%, #fcfbfd 55%, #f8fafc 100%);
 }
 
-@keyframes blobFloat {
-  0%, 100% { transform: translate(0, 0) scale(1); }
-  50% { transform: translate(24px, -18px) scale(1.05); }
-}
-
-.blob {
+.blueprint-grid {
   position: fixed;
-  border-radius: 9999px;
-  filter: blur(80px);
+  inset: 0;
+  pointer-events: none;
+  z-index: -2;
+  background-image:
+    linear-gradient(to right, rgba(30, 27, 46, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(30, 27, 46, 0.035) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 55%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 55%, transparent 100%);
+}
+
+.constellation-layer {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   pointer-events: none;
   z-index: -1;
-  opacity: 0.45;
-  animation: blobFloat 18s ease-in-out infinite;
-}
-
-.blob-rose {
-  width: 340px;
-  height: 340px;
-  top: -80px;
-  left: -60px;
-  background: radial-gradient(circle, #fbcfe8, #f472b6);
-}
-
-.blob-plum {
-  width: 360px;
-  height: 360px;
-  top: 28%;
-  right: -90px;
-  background: radial-gradient(circle, #ddd6fe, #a78bfa);
-  animation-delay: -6s;
 }
 
 /* =========================================================
@@ -350,8 +342,113 @@ body {
   font-weight: 800;
 }
 
+/* =========================================================
+   DARK MODE THEME (html.dark)
+   ========================================================= */
+html.dark body {
+  background-color: #0f0e17;
+  color: #f4f4f6;
+}
+
+html.dark .editorial-stage {
+  background:
+    radial-gradient(circle 520px at var(--spot-x) var(--spot-y), rgba(244, 114, 182, 0.14), transparent 65%),
+    radial-gradient(circle 360px at var(--spot-x) var(--spot-y), rgba(167, 139, 250, 0.12), transparent 55%),
+    linear-gradient(180deg, #0f0e17 0%, #141221 55%, #191629 100%);
+}
+
+html.dark .blueprint-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+}
+
+html.dark header,
+html.dark #mobileNav,
+html.dark footer {
+  background-color: rgba(20, 18, 33, 0.9);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+html.dark #telemetryPill,
+html.dark #chapterScrubber,
+html.dark .profile-tick-rail {
+  background-color: rgba(24, 22, 39, 0.94);
+  border-color: rgba(244, 114, 182, 0.25);
+  color: #f9a8d4;
+}
+
+html.dark section,
+html.dark .clean-card,
+html.dark #eduModal > div,
+html.dark #artModal > div {
+  background-color: #181627;
+  border-color: rgba(255, 255, 255, 0.1);
+  color: #f4f4f6;
+}
+
+html.dark .clean-card:hover {
+  border-color: rgba(244, 114, 182, 0.45);
+  box-shadow: 0 18px 34px -12px rgba(0, 0, 0, 0.55);
+}
+
+html.dark .clean-card::after {
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.06), transparent);
+}
+
+html.dark .bg-slate-50\/60,
+html.dark .bg-slate-50\/70,
+html.dark .bg-slate-50\/80,
+html.dark .bg-white,
+html.dark .bg-white\/95 {
+  background-color: #201d33 !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+html.dark .bg-amber-50\/50 {
+  background-color: rgba(245, 158, 11, 0.1) !important;
+  border-color: rgba(245, 158, 11, 0.25) !important;
+}
+
+html.dark .bg-emerald-50\/50 {
+  background-color: rgba(16, 185, 129, 0.1) !important;
+  border-color: rgba(16, 185, 129, 0.25) !important;
+}
+
+html.dark .text-ink {
+  color: #f8fafc !important;
+}
+
+html.dark .text-ink-muted {
+  color: #cbd5e1 !important;
+}
+
+html.dark .text-ink-subtle {
+  color: #94a3b8 !important;
+}
+
+html.dark .title-highlight {
+  background-image: linear-gradient(
+    120deg,
+    rgba(244, 114, 182, 0.26) 0%,
+    rgba(167, 139, 250, 0.24) 55%,
+    rgba(52, 211, 153, 0.22) 100%
+  );
+}
+
+html.dark #themeToggleBtn {
+  background-color: #242038;
+  border-color: rgba(255, 255, 255, 0.15);
+  color: #f8fafc;
+}
+
+html.dark #orbitalTop span {
+  background-color: #181627;
+  color: #f472b6;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .blob, .clean-card, .wow-btn, .reveal-item, #orbitalTop {
+  .clean-card, .wow-btn, .reveal-item, #orbitalTop {
     animation: none !important;
     transition: none !important;
   }
