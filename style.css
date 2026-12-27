@@ -1,8 +1,8 @@
 /* =========================================================
-   BASE & VARIABLES
+   BASE & VARIABLES (EYE-COMFORT WARM STONE LIGHT MODE)
    ========================================================= */
 :root {
-  --sage-light: #ecfdf5;
+  --sage-light: #e7f4ee;
   --sage-deep: #065f46;
   --berry-deep: #9d174d;
   --plum-deep: #5b21b6;
@@ -16,8 +16,8 @@
 
 body {
   margin: 0;
-  background-color: #fafafa;
-  color: #1e1b2e;
+  background-color: #f2efe9;
+  color: #232030;
   overflow-x: clip;
 }
 
@@ -30,9 +30,9 @@ body {
   pointer-events: none;
   z-index: -3;
   background:
-    radial-gradient(circle 520px at var(--spot-x) var(--spot-y), rgba(157, 23, 77, 0.08), transparent 65%),
-    radial-gradient(circle 360px at var(--spot-x) var(--spot-y), rgba(91, 33, 182, 0.07), transparent 55%),
-    linear-gradient(180deg, #ffffff 0%, #fcfbfd 55%, #f8fafc 100%);
+    radial-gradient(circle 520px at var(--spot-x) var(--spot-y), rgba(157, 23, 77, 0.055), transparent 65%),
+    radial-gradient(circle 360px at var(--spot-x) var(--spot-y), rgba(91, 33, 182, 0.045), transparent 55%),
+    linear-gradient(180deg, #f5f3ee 0%, #efece5 55%, #eae6de 100%);
 }
 
 .blueprint-grid {
@@ -41,8 +41,8 @@ body {
   pointer-events: none;
   z-index: -2;
   background-image:
-    linear-gradient(to right, rgba(30, 27, 46, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(30, 27, 46, 0.035) 1px, transparent 1px);
+    linear-gradient(to right, rgba(35, 32, 48, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(35, 32, 48, 0.032) 1px, transparent 1px);
   background-size: 44px 44px;
   mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 55%, transparent 100%);
   -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 55%, transparent 100%);
@@ -63,9 +63,9 @@ body {
 .title-highlight {
   background-image: linear-gradient(
     120deg,
-    rgba(157, 23, 77, 0.14) 0%,
-    rgba(91, 33, 182, 0.12) 55%,
-    rgba(6, 95, 70, 0.12) 100%
+    rgba(157, 23, 77, 0.13) 0%,
+    rgba(91, 33, 182, 0.11) 55%,
+    rgba(6, 95, 70, 0.11) 100%
   );
   background-repeat: no-repeat;
   background-size: 100% 34%;
@@ -80,7 +80,7 @@ body {
 
 .lens-ring {
   background: linear-gradient(135deg, #be185d, #7c3aed, #10b981);
-  box-shadow: 0 6px 18px rgba(157, 23, 77, 0.18);
+  box-shadow: 0 6px 18px rgba(157, 23, 77, 0.15);
 }
 
 .pill-sage {
@@ -94,11 +94,11 @@ body {
 .clean-card {
   position: relative;
   overflow: hidden;
-  background: #ffffff;
-  border: 1.5px solid #e2e8f0;
+  background: #fcfbf8;
+  border: 1.5px solid #dfd9ce;
   box-shadow:
-    0 8px 24px -10px rgba(30, 27, 46, 0.08),
-    0 2px 5px rgba(30, 27, 46, 0.03);
+    0 8px 24px -12px rgba(35, 32, 48, 0.08),
+    0 2px 5px rgba(35, 32, 48, 0.03);
   transition:
     transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
     border-color 0.22s ease,
@@ -107,10 +107,10 @@ body {
 
 .clean-card:hover {
   transform: translateY(-5px);
-  border-color: #cbd5e1;
+  border-color: #c8bfb0;
   box-shadow:
-    0 18px 34px -12px rgba(30, 27, 46, 0.14),
-    0 4px 10px rgba(30, 27, 46, 0.04);
+    0 18px 34px -14px rgba(35, 32, 48, 0.13),
+    0 4px 10px rgba(35, 32, 48, 0.04);
 }
 
 .clean-card::after {
@@ -118,7 +118,7 @@ body {
   position: absolute;
   inset: 0;
   transform: translateX(-120%) skewX(-18deg);
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.42), transparent);
   transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
   pointer-events: none;
 }
@@ -137,7 +137,7 @@ body {
 
 .wow-btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 18px -6px rgba(30, 27, 46, 0.14);
+  box-shadow: 0 8px 18px -6px rgba(35, 32, 48, 0.13);
 }
 
 /* Deck Mode Horizontal Snap */
@@ -157,10 +157,10 @@ body {
 }
 
 /* =========================================================
-   NAVIGATION & COURSE CARD ACCENTS
+   NAVIGATION & SCRUBBER ACCENTS
    ========================================================= */
 .nav-link.nav-active {
-  box-shadow: 0 3px 10px rgba(30, 27, 46, 0.1);
+  box-shadow: 0 3px 10px rgba(35, 32, 48, 0.09);
   transform: translateY(-1px);
   font-weight: 800;
 }
@@ -170,16 +170,6 @@ body {
   color: #ffffff;
   transform: scale(1.12);
 }
-
-.subject-box {
-  border-left-width: 5px;
-}
-.border-l-rose { border-left-color: #f43f5e; }
-.border-l-emerald { border-left-color: #10b981; }
-.border-l-amber { border-left-color: #f59e0b; }
-.border-l-purple { border-left-color: #8b5cf6; }
-.border-l-teal { border-left-color: #14b8a6; }
-.border-l-sky { border-left-color: #0ea5e9; }
 
 /* =========================================================
    EDITORIAL CROP MARKS & TELEMETRY TICKS
@@ -194,16 +184,16 @@ body {
   inset: -6px;
   pointer-events: none;
   border-radius: 1.75rem;
-  opacity: 0.65;
+  opacity: 0.58;
   background:
-    linear-gradient(to right, rgba(157, 23, 77, 0.55) 16px, transparent 16px) 0 0 / 100% 2px no-repeat,
-    linear-gradient(to bottom, rgba(157, 23, 77, 0.55) 16px, transparent 16px) 0 0 / 2px 100% no-repeat,
-    linear-gradient(to left, rgba(91, 33, 182, 0.55) 16px, transparent 16px) 100% 0 / 100% 2px no-repeat,
-    linear-gradient(to bottom, rgba(91, 33, 182, 0.55) 16px, transparent 16px) 100% 0 / 2px 100% no-repeat,
-    linear-gradient(to right, rgba(6, 95, 70, 0.55) 16px, transparent 16px) 0 100% / 100% 2px no-repeat,
-    linear-gradient(to top, rgba(6, 95, 70, 0.55) 16px, transparent 16px) 0 100% / 2px 100% no-repeat,
-    linear-gradient(to left, rgba(217, 119, 6, 0.55) 16px, transparent 16px) 100% 100% / 100% 2px no-repeat,
-    linear-gradient(to top, rgba(217, 119, 6, 0.55) 16px, transparent 16px) 100% 100% / 2px 100% no-repeat;
+    linear-gradient(to right, rgba(157, 23, 77, 0.5) 16px, transparent 16px) 0 0 / 100% 2px no-repeat,
+    linear-gradient(to bottom, rgba(157, 23, 77, 0.5) 16px, transparent 16px) 0 0 / 2px 100% no-repeat,
+    linear-gradient(to left, rgba(91, 33, 182, 0.5) 16px, transparent 16px) 100% 0 / 100% 2px no-repeat,
+    linear-gradient(to bottom, rgba(91, 33, 182, 0.5) 16px, transparent 16px) 100% 0 / 2px 100% no-repeat,
+    linear-gradient(to right, rgba(6, 95, 70, 0.5) 16px, transparent 16px) 0 100% / 100% 2px no-repeat,
+    linear-gradient(to top, rgba(6, 95, 70, 0.5) 16px, transparent 16px) 0 100% / 2px 100% no-repeat,
+    linear-gradient(to left, rgba(217, 119, 6, 0.5) 16px, transparent 16px) 100% 100% / 100% 2px no-repeat,
+    linear-gradient(to top, rgba(217, 119, 6, 0.5) 16px, transparent 16px) 100% 100% / 2px 100% no-repeat;
 }
 
 .profile-ticks-wrap {
@@ -263,8 +253,8 @@ body {
   font-weight: 700;
   letter-spacing: 0.12em;
   color: #9d174d;
-  background: rgba(255, 255, 255, 0.96);
-  border: 1px solid #fbcfe8;
+  background: rgba(250, 248, 245, 0.96);
+  border: 1px solid #e7cfd9;
   padding: 2px 8px;
   border-radius: 9999px;
 }
@@ -316,7 +306,7 @@ body {
   align-items: center;
   justify-content: center;
   background: conic-gradient(#9d174d var(--pct, 0%), rgba(157, 23, 77, 0.15) 0);
-  box-shadow: 0 8px 20px rgba(30, 27, 46, 0.16);
+  box-shadow: 0 8px 20px rgba(35, 32, 48, 0.15);
   opacity: 0;
   transform: translateY(10px) scale(0.92);
   pointer-events: none;
@@ -333,7 +323,7 @@ body {
   width: 34px;
   height: 34px;
   border-radius: 9999px;
-  background: #ffffff;
+  background: #faf8f5;
   color: #9d174d;
   display: flex;
   align-items: center;
@@ -396,16 +386,16 @@ html.dark .clean-card::after {
   background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.06), transparent);
 }
 
-html.dark .bg-slate-50\/60,
-html.dark .bg-slate-50\/70,
-html.dark .bg-slate-50\/80,
-html.dark .bg-white,
-html.dark .bg-white\/95 {
+html.dark .bg-\[\#faf8f5\],
+html.dark .bg-\[\#faf8f5\]\/95,
+html.dark .bg-\[\#f3f0ea\]\/75,
+html.dark .bg-\[\#f3f0ea\]\/80 {
   background-color: #201d33 !important;
   border-color: rgba(255, 255, 255, 0.08) !important;
 }
 
-html.dark .bg-amber-50\/50 {
+html.dark .bg-amber-50\/45,
+html.dark .bg-amber-50\/55 {
   background-color: rgba(245, 158, 11, 0.1) !important;
   border-color: rgba(245, 158, 11, 0.25) !important;
 }
@@ -413,6 +403,21 @@ html.dark .bg-amber-50\/50 {
 html.dark .bg-emerald-50\/50 {
   background-color: rgba(16, 185, 129, 0.1) !important;
   border-color: rgba(16, 185, 129, 0.25) !important;
+}
+
+html.dark .bg-purple-50\/55 {
+  background-color: rgba(167, 139, 250, 0.12) !important;
+  border-color: rgba(167, 139, 250, 0.25) !important;
+}
+
+html.dark .bg-teal-50\/55 {
+  background-color: rgba(45, 212, 191, 0.1) !important;
+  border-color: rgba(45, 212, 191, 0.25) !important;
+}
+
+html.dark .bg-rose-50\/55 {
+  background-color: rgba(244, 114, 182, 0.1) !important;
+  border-color: rgba(244, 114, 182, 0.25) !important;
 }
 
 html.dark .text-ink {
