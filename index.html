@@ -26,9 +26,9 @@
           },
           colors: {
             ink: {
-              DEFAULT: '#1e1b2e',
+              DEFAULT: '#232030',
               muted: '#575366',
-              subtle: '#8a8599',
+              subtle: '#7e798f',
             },
             berry: {
               DEFAULT: '#be185d',
@@ -62,22 +62,21 @@
   <canvas id="constellationCanvas" class="constellation-layer" aria-hidden="true"></canvas>
 
   <!-- Reading Progress Bar -->
-  <div class="fixed top-0 left-0 right-0 z-50 h-1.5 bg-rose-100/80">
+  <div class="fixed top-0 left-0 right-0 z-50 h-1.5 bg-stone-200/80">
     <div id="readingProgress" class="h-full w-0 bg-gradient-to-r from-berry-deep via-plum-deep to-emerald-600 transition-[width] duration-100"></div>
   </div>
 
   <!-- Desktop Chapter Scrubber -->
-  <aside id="chapterScrubber" aria-label="Section quick jump" class="fixed right-3 top-1/2 z-30 hidden -translate-y-1/2 flex-col gap-2 rounded-full border border-rose-200/80 bg-white/90 p-1.5 shadow-lg backdrop-blur-md xl:flex">
-    <a href="#profile" onclick="goBackHome()" data-scrubber="profile" title="Profile" class="flex h-7 w-7 items-center justify-center rounded-full font-mono text-[10px] font-bold text-ink-muted transition hover:bg-rose-50">01</a>
-    <a href="#journey" onclick="goBackHome()" data-scrubber="journey" title="Education & Journey" class="flex h-7 w-7 items-center justify-center rounded-full font-mono text-[10px] font-bold text-ink-muted transition hover:bg-purple-50">02</a>
-    <a href="#courses" onclick="goBackHome()" data-scrubber="courses" title="Semester 1 Courses" class="flex h-7 w-7 items-center justify-center rounded-full font-mono text-[10px] font-bold text-ink-muted transition hover:bg-sky-50">03</a>
-    <a href="#work" onclick="goBackHome()" data-scrubber="work" title="Work & Evidence" class="flex h-7 w-7 items-center justify-center rounded-full font-mono text-[10px] font-bold text-ink-muted transition hover:bg-emerald-50">04</a>
-    <a href="#reflection" onclick="goBackHome()" data-scrubber="reflection" title="Reflection" class="flex h-7 w-7 items-center justify-center rounded-full font-mono text-[10px] font-bold text-ink-muted transition hover:bg-amber-50">05</a>
-    <a href="#summary" onclick="goBackHome()" data-scrubber="summary" title="Summary" class="flex h-7 w-7 items-center justify-center rounded-full font-mono text-[10px] font-bold text-ink-muted transition hover:bg-slate-100">06</a>
+  <aside id="chapterScrubber" aria-label="Section quick jump" class="fixed right-3 top-1/2 z-30 hidden -translate-y-1/2 flex-col gap-2 rounded-full border border-stone-300/80 bg-[#faf8f5]/90 p-1.5 shadow-lg backdrop-blur-md xl:flex">
+    <a href="#profile" data-scrubber="profile" title="Profile" class="flex h-7 w-7 items-center justify-center rounded-full font-mono text-[10px] font-bold text-ink-muted transition hover:bg-rose-100/70">01</a>
+    <a href="#journey" data-scrubber="journey" title="Learning Journey" class="flex h-7 w-7 items-center justify-center rounded-full font-mono text-[10px] font-bold text-ink-muted transition hover:bg-purple-100/70">02</a>
+    <a href="#work" data-scrubber="work" title="Work & Evidence" class="flex h-7 w-7 items-center justify-center rounded-full font-mono text-[10px] font-bold text-ink-muted transition hover:bg-emerald-100/70">03</a>
+    <a href="#reflection" data-scrubber="reflection" title="Reflection" class="flex h-7 w-7 items-center justify-center rounded-full font-mono text-[10px] font-bold text-ink-muted transition hover:bg-amber-100/70">04</a>
+    <a href="#summary" data-scrubber="summary" title="Course Summary" class="flex h-7 w-7 items-center justify-center rounded-full font-mono text-[10px] font-bold text-ink-muted transition hover:bg-stone-200/70">05</a>
   </aside>
 
   <!-- Telemetry Corner Badge -->
-  <div id="telemetryPill" class="pointer-events-none fixed bottom-4 right-4 z-30 hidden items-center gap-2 rounded-full border border-rose-200 bg-white/95 px-3.5 py-1.5 font-mono text-[11px] font-semibold text-berry-deep shadow-md backdrop-blur-xs sm:flex">
+  <div id="telemetryPill" class="pointer-events-none fixed bottom-4 right-4 z-30 hidden items-center gap-2 rounded-full border border-stone-300/90 bg-[#faf8f5]/95 px-3.5 py-1.5 font-mono text-[11px] font-semibold text-berry-deep shadow-md backdrop-blur-xs sm:flex">
     <span class="h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span>
     <span id="telemetryText">SEC: PROFILE · 0%</span>
   </div>
@@ -85,40 +84,36 @@
   <!-- ========================================================= -->
   <!-- TOP STICKY NAVIGATION BAR                                 -->
   <!-- ========================================================= -->
-  <header class="sticky top-1.5 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
+  <header class="sticky top-1.5 z-40 border-b border-stone-300/75 bg-[#f6f4ef]/90 backdrop-blur-md">
     <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-3.5">
       <div class="flex items-center gap-2.5">
-        <a href="#profile" onclick="goBackHome()" class="wow-btn flex items-center gap-2 font-display text-lg font-bold tracking-tight text-ink">
+        <a href="#profile" class="wow-btn flex items-center gap-2 font-display text-lg font-bold tracking-tight text-ink">
           <span>E-Portfolio</span>
           <span class="stamp-tilt rounded-full bg-gradient-to-r from-berry-deep to-plum-deep px-2.5 py-0.5 font-mono text-[10px] font-bold text-white shadow-xs">
-            DATA ENG
+            SCST1133
           </span>
         </a>
       </div>
 
       <!-- Desktop Navigation -->
       <nav class="hidden flex-wrap items-center gap-1.5 text-xs font-semibold lg:flex">
-        <a href="#profile" onclick="goBackHome()" data-nav="profile" class="nav-link wow-btn inline-flex items-center gap-1.5 rounded-full border border-rose-200 bg-rose-50/70 px-3.5 py-1.5 text-rose-800 hover:bg-rose-100">
+        <a href="#profile" data-nav="profile" class="nav-link wow-btn inline-flex items-center gap-1.5 rounded-full border border-rose-200/90 bg-rose-50/75 px-3.5 py-1.5 text-rose-900 hover:bg-rose-100/80">
           <i data-lucide="user-round" class="h-3.5 w-3.5"></i>
           <span>Profile</span>
         </a>
-        <a href="#journey" onclick="goBackHome()" data-nav="journey" class="nav-link wow-btn inline-flex items-center gap-1.5 rounded-full border border-purple-200 bg-purple-50/70 px-3.5 py-1.5 text-purple-800 hover:bg-purple-100">
+        <a href="#journey" data-nav="journey" class="nav-link wow-btn inline-flex items-center gap-1.5 rounded-full border border-purple-200/90 bg-purple-50/75 px-3.5 py-1.5 text-purple-900 hover:bg-purple-100/80">
           <i data-lucide="compass" class="h-3.5 w-3.5"></i>
-          <span>Journey</span>
+          <span>Learning Journey</span>
         </a>
-        <a href="#courses" onclick="goBackHome()" data-nav="courses" class="nav-link wow-btn inline-flex items-center gap-1.5 rounded-full border border-sky-200 bg-sky-50/70 px-3.5 py-1.5 text-sky-800 hover:bg-sky-100">
-          <i data-lucide="book-open" class="h-3.5 w-3.5"></i>
-          <span>Courses</span>
-        </a>
-        <a href="#work" onclick="goBackHome()" data-nav="work" class="nav-link wow-btn inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50/70 px-3.5 py-1.5 text-emerald-800 hover:bg-emerald-100">
+        <a href="#work" data-nav="work" class="nav-link wow-btn inline-flex items-center gap-1.5 rounded-full border border-emerald-200/90 bg-emerald-50/75 px-3.5 py-1.5 text-emerald-900 hover:bg-emerald-100/80">
           <i data-lucide="folder-kanban" class="h-3.5 w-3.5"></i>
           <span>Work &amp; Evidence</span>
         </a>
-        <a href="#reflection" onclick="goBackHome()" data-nav="reflection" class="nav-link wow-btn inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50/70 px-3.5 py-1.5 text-amber-800 hover:bg-amber-100">
+        <a href="#reflection" data-nav="reflection" class="nav-link wow-btn inline-flex items-center gap-1.5 rounded-full border border-amber-200/90 bg-amber-50/75 px-3.5 py-1.5 text-amber-900 hover:bg-amber-100/80">
           <i data-lucide="sparkles" class="h-3.5 w-3.5"></i>
           <span>Reflection</span>
         </a>
-        <a href="#summary" onclick="goBackHome()" data-nav="summary" class="nav-link wow-btn inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-100/80 px-3.5 py-1.5 text-ink hover:bg-slate-200">
+        <a href="#summary" data-nav="summary" class="nav-link wow-btn inline-flex items-center gap-1.5 rounded-full border border-stone-300/90 bg-stone-200/60 px-3.5 py-1.5 text-ink hover:bg-stone-200">
           <i data-lucide="bar-chart-3" class="h-3.5 w-3.5"></i>
           <span>Summary</span>
         </a>
@@ -130,44 +125,40 @@
           id="themeToggleBtn"
           type="button"
           aria-label="Toggle dark and light mode"
-          title="Switch between Light and Dark mode"
-          class="wow-btn inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1.5 font-mono text-xs font-bold text-ink shadow-2xs hover:bg-slate-100"
+          title="Switch between Eye-Comfort Light and Dark mode"
+          class="wow-btn inline-flex items-center gap-1.5 rounded-full border border-stone-300 bg-[#faf8f5] px-3 py-1.5 font-mono text-xs font-bold text-ink shadow-2xs hover:bg-stone-200/70"
         >
           <i id="themeIconSun" data-lucide="sun" class="hidden h-3.5 w-3.5 text-amber-400"></i>
           <i id="themeIconMoon" data-lucide="moon" class="h-3.5 w-3.5 text-plum-deep"></i>
           <span id="themeLabel">Dark</span>
         </button>
 
-        <button id="menuBtn" type="button" class="wow-btn rounded-full border border-rose-200 bg-rose-50 p-2 text-berry-deep hover:bg-rose-100 lg:hidden" aria-label="Toggle Menu">
+        <button id="menuBtn" type="button" class="wow-btn rounded-full border border-rose-200 bg-rose-50/80 p-2 text-berry-deep hover:bg-rose-100 lg:hidden" aria-label="Toggle Menu">
           <i data-lucide="menu" class="h-5 w-5"></i>
         </button>
       </div>
     </div>
 
     <!-- Mobile Navigation Drawer -->
-    <div id="mobileNav" class="hidden border-t border-slate-200 bg-white px-6 py-4 lg:hidden">
+    <div id="mobileNav" class="hidden border-t border-stone-300/80 bg-[#f6f4ef] px-6 py-4 lg:hidden">
       <div class="flex flex-col gap-2 text-xs font-bold text-ink-muted">
-        <a href="#profile" onclick="goBackHome()" class="nav-item flex items-center gap-2 rounded-full px-3.5 py-2 hover:bg-rose-50 hover:text-berry-deep">
+        <a href="#profile" class="nav-item flex items-center gap-2 rounded-full px-3.5 py-2 hover:bg-rose-100/60 hover:text-berry-deep">
           <i data-lucide="user-round" class="h-4 w-4"></i>
           <span>Profile</span>
         </a>
-        <a href="#journey" onclick="goBackHome()" class="nav-item flex items-center gap-2 rounded-full px-3.5 py-2 hover:bg-purple-50 hover:text-plum-deep">
+        <a href="#journey" class="nav-item flex items-center gap-2 rounded-full px-3.5 py-2 hover:bg-purple-100/60 hover:text-plum-deep">
           <i data-lucide="compass" class="h-4 w-4"></i>
-          <span>Education &amp; Journey</span>
+          <span>Learning Journey</span>
         </a>
-        <a href="#courses" onclick="goBackHome()" class="nav-item flex items-center gap-2 rounded-full px-3.5 py-2 hover:bg-sky-50 hover:text-sky-800">
-          <i data-lucide="book-open" class="h-4 w-4"></i>
-          <span>Semester 1 Courses</span>
-        </a>
-        <a href="#work" onclick="goBackHome()" class="nav-item flex items-center gap-2 rounded-full px-3.5 py-2 hover:bg-emerald-50 hover:text-emerald-800">
+        <a href="#work" class="nav-item flex items-center gap-2 rounded-full px-3.5 py-2 hover:bg-emerald-100/60 hover:text-emerald-800">
           <i data-lucide="folder-kanban" class="h-4 w-4"></i>
           <span>Work &amp; Evidence</span>
         </a>
-        <a href="#reflection" onclick="goBackHome()" class="nav-item flex items-center gap-2 rounded-full px-3.5 py-2 hover:bg-amber-50 hover:text-amber-800">
+        <a href="#reflection" class="nav-item flex items-center gap-2 rounded-full px-3.5 py-2 hover:bg-amber-100/60 hover:text-amber-800">
           <i data-lucide="sparkles" class="h-4 w-4"></i>
           <span>Reflection</span>
         </a>
-        <a href="#summary" onclick="goBackHome()" class="nav-item flex items-center gap-2 rounded-full px-3.5 py-2 hover:bg-slate-100 hover:text-ink">
+        <a href="#summary" class="nav-item flex items-center gap-2 rounded-full px-3.5 py-2 hover:bg-stone-200/70 hover:text-ink">
           <i data-lucide="bar-chart-3" class="h-4 w-4"></i>
           <span>Summary</span>
         </a>
@@ -180,18 +171,18 @@
   <!-- ========================================================= -->
   <main id="mainHomeContainer" class="relative z-10 mx-auto max-w-6xl space-y-12 px-6 py-10">
 
-    <!-- 1. HERO & PROFILE SECTION -->
-    <section id="profile" class="reveal-item crop-frame rounded-3xl border border-slate-200/90 bg-white/95 p-8 shadow-xs backdrop-blur-xs md:p-10">
+    <!-- 1. HERO & PROFILE SECTION (Includes Education Timeline) -->
+    <section id="profile" class="reveal-item crop-frame rounded-3xl border border-stone-300/80 bg-[#faf8f5]/95 p-8 shadow-xs backdrop-blur-xs md:p-10">
       <div class="grid gap-8 lg:grid-cols-12 lg:items-start">
 
         <!-- Left Column: Bio, Bullet Highlights, Socials -->
         <div class="lg:col-span-8">
           <div class="flex flex-wrap items-center gap-2">
-            <span class="inline-flex items-center gap-1.5 rounded-full border border-rose-200 bg-rose-50/80 px-3 py-1 text-xs font-semibold text-rose-800">
+            <span class="inline-flex items-center gap-1.5 rounded-full border border-rose-200/90 bg-rose-50/75 px-3 py-1 text-xs font-semibold text-rose-900">
               <i data-lucide="graduation-cap" class="h-3.5 w-3.5"></i>
               <span>Bachelor of Computer Science (Data Engineering) with Honours</span>
             </span>
-            <span class="inline-flex items-center gap-1.5 rounded-full border border-purple-200 bg-purple-50/80 px-3 py-1 font-mono text-xs font-semibold text-purple-800">
+            <span class="inline-flex items-center gap-1.5 rounded-full border border-purple-200/90 bg-purple-50/75 px-3 py-1 font-mono text-xs font-semibold text-purple-900">
               <i data-lucide="sparkles" class="h-3.5 w-3.5"></i>
               <span>2026/2027 Cohort · UTM</span>
             </span>
@@ -200,16 +191,16 @@
           <h1 class="mt-4 font-display text-4xl font-bold tracking-tight text-ink sm:text-5xl">
             <span class="title-highlight">DAMIA QISTINA</span>
           </h1>
-          <p class="mt-2 font-mono text-xs font-bold tracking-[0.16em] text-rose-700 uppercase">
+          <p class="mt-2 font-mono text-xs font-bold tracking-[0.16em] text-rose-800 uppercase">
             DATA ENGINEERING UNDERGRADUATE · FACULTY OF COMPUTING, UTM
           </p>
 
           <p class="mt-4 text-sm leading-relaxed text-ink-muted sm:text-base">
-            I am currently pursuing a Bachelor of Computer Science (Data Engineering) with Honours at Universiti Teknologi Malaysia (UTM). I am actively strengthening my core programming skills, exploring data management concepts, and learning how to build efficient data pipelines and analytics workflows.
+            I am currently pursuing a Bachelor of Computer Science (Data Engineering) with Honours at Universiti Teknologi Malaysia (UTM). Through <strong class="font-semibold text-ink">SCST1133 Data Engineering Ecosystem</strong>, I am strengthening my programming foundations, exploring modern data lifecycles, and learning how raw data is transformed into reliable intelligence.
           </p>
 
           <!-- Bullet Highlights + Life Quote -->
-          <div class="mt-5 rounded-2xl border border-slate-200 bg-slate-50/70 p-5">
+          <div class="mt-5 rounded-2xl border border-stone-200/90 bg-[#f3f0ea]/80 p-5">
             <ul class="space-y-2.5 text-sm text-ink-muted">
               <li class="flex items-center gap-2.5">
                 <span class="h-2 w-2 shrink-0 rounded-full bg-rose-500"></span>
@@ -221,10 +212,10 @@
               </li>
               <li class="flex items-center gap-2.5">
                 <span class="h-2 w-2 shrink-0 rounded-full bg-emerald-600"></span>
-                <span>Interested in data processing, data analytics, and building clean data pipelines.</span>
+                <span>Interested in real-time data pipelines, analytics engineering, and scalable architectures.</span>
               </li>
             </ul>
-            <p class="mt-4 border-t border-dashed border-slate-200 pt-3 font-mono text-xs font-semibold text-ink">
+            <p class="mt-4 border-t border-dashed border-stone-300 pt-3 font-mono text-xs font-semibold text-ink">
               Life Quote: <span class="italic font-normal text-ink-muted">“Consistency matters more to me than intensity.”</span>
             </p>
           </div>
@@ -235,7 +226,7 @@
               id="utmLogoBtn"
               type="button"
               title="Click for UTM Motto"
-              class="wow-btn inline-flex cursor-pointer items-center gap-2 rounded-full border border-rose-200 bg-rose-50/80 px-4 py-2 font-mono text-xs font-semibold text-rose-800 hover:bg-rose-100">
+              class="wow-btn inline-flex cursor-pointer items-center gap-2 rounded-full border border-rose-200/90 bg-rose-50/75 px-4 py-2 font-mono text-xs font-semibold text-rose-900 hover:bg-rose-100/80">
               <i data-lucide="landmark" class="h-3.5 w-3.5"></i>
               <span>UTM Johor Bahru</span>
             </button>
@@ -251,19 +242,19 @@
             </div>
 
             <a href="https://github.com/dqstna" target="_blank" rel="noopener noreferrer"
-               class="wow-btn inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-ink shadow-xs hover:bg-slate-900 hover:text-white">
+               class="wow-btn inline-flex items-center gap-2 rounded-full border border-stone-300 bg-[#faf8f5] px-4 py-2 text-xs font-semibold text-ink shadow-xs hover:bg-ink hover:text-white">
               <i data-lucide="github" class="h-3.5 w-3.5"></i>
               <span>GitHub ↗</span>
             </a>
 
             <a href="https://www.linkedin.com/in/damiaqistina28" target="_blank" rel="noopener noreferrer"
-               class="wow-btn inline-flex items-center gap-2 rounded-full border border-sky-200 bg-sky-50/80 px-4 py-2 text-xs font-semibold text-sky-800 hover:bg-sky-700 hover:text-white">
+               class="wow-btn inline-flex items-center gap-2 rounded-full border border-sky-200/90 bg-sky-50/75 px-4 py-2 text-xs font-semibold text-sky-900 hover:bg-sky-700 hover:text-white">
               <i data-lucide="linkedin" class="h-3.5 w-3.5"></i>
               <span>LinkedIn ↗</span>
             </a>
 
             <a href="mailto:damia.qistina@graduate.utm.my"
-               class="wow-btn inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50/80 px-4 py-2 text-xs font-semibold text-emerald-800 hover:bg-emerald-700 hover:text-white">
+               class="wow-btn inline-flex items-center gap-2 rounded-full border border-emerald-200/90 bg-emerald-50/75 px-4 py-2 text-xs font-semibold text-emerald-900 hover:bg-emerald-700 hover:text-white">
               <i data-lucide="mail" class="h-3.5 w-3.5"></i>
               <span>Email Me</span>
             </a>
@@ -286,7 +277,7 @@
           <div class="clean-card rounded-2xl p-5">
             <div class="flex items-center gap-3.5">
               <div class="lens-ring shrink-0 rounded-full p-0.5">
-                <img id="ghAvatar" src="https://github.com/dqstna.png" alt="Damia Qistina Avatar" class="h-14 w-14 rounded-full border border-white object-cover" />
+                <img id="ghAvatar" src="https://github.com/dqstna.png" alt="Damia Qistina Avatar" class="h-14 w-14 rounded-full border border-stone-100 object-cover" />
               </div>
               <div>
                 <h2 id="ghName" class="font-display text-lg font-bold text-ink">Damia Qistina</h2>
@@ -300,48 +291,48 @@
 
             <div class="mt-4 rounded-xl border border-emerald-200/80 bg-emerald-50/50 p-3">
               <div class="flex items-center justify-between text-[11px]">
-                <span class="flex items-center gap-1.5 font-mono font-semibold text-emerald-700">
+                <span class="flex items-center gap-1.5 font-mono font-semibold text-emerald-800">
                   <span class="h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span>
                   Real-time GitHub Sync
                 </span>
-                <a href="https://github.com/dqstna" target="_blank" rel="noopener noreferrer" class="font-mono font-bold text-rose-700 underline">@dqstna</a>
+                <a href="https://github.com/dqstna" target="_blank" rel="noopener noreferrer" class="font-mono font-bold text-rose-800 underline">@dqstna</a>
               </div>
               <p id="ghSyncStatus" class="mt-1 font-mono text-[11px] text-ink-muted">Status: Synced with GitHub</p>
             </div>
 
             <div class="mt-3 grid grid-cols-3 gap-2 text-center">
-              <div class="rounded-xl border border-slate-100 bg-slate-50/80 p-2.5">
+              <div class="rounded-xl border border-stone-200/80 bg-[#f3f0ea]/75 p-2.5">
                 <span id="ghRepos" class="block font-display text-base font-bold text-ink">5</span>
                 <span class="text-[10px] font-medium text-ink-subtle">Repos</span>
               </div>
-              <div class="rounded-xl border border-slate-100 bg-slate-50/80 p-2.5">
+              <div class="rounded-xl border border-stone-200/80 bg-[#f3f0ea]/75 p-2.5">
                 <span id="ghGists" class="block font-display text-base font-bold text-ink">0</span>
                 <span class="text-[10px] font-medium text-ink-subtle">Gists</span>
               </div>
-              <div class="rounded-xl border border-slate-100 bg-slate-50/80 p-2.5">
+              <div class="rounded-xl border border-stone-200/80 bg-[#f3f0ea]/75 p-2.5">
                 <span id="ghFollowers" class="block font-display text-base font-bold text-ink">2</span>
                 <span class="text-[10px] font-medium text-ink-subtle">Followers</span>
               </div>
             </div>
           </div>
 
-          <div class="flex items-center gap-2 rounded-2xl border border-slate-200 bg-white px-4 py-3 text-xs font-semibold text-ink shadow-2xs">
+          <div class="flex items-center gap-2 rounded-2xl border border-stone-300/80 bg-[#faf8f5] px-4 py-3 text-xs font-semibold text-ink shadow-2xs">
             <i data-lucide="calendar" class="h-4 w-4 text-rose-600"></i>
-            <span id="liveDateDisplay">Friday, 25 December 2026</span>
+            <span id="liveDateDisplay">Sunday, 27 December 2026</span>
           </div>
 
-          <div class="rounded-2xl border border-amber-200/80 bg-amber-50/50 p-4">
-            <span class="font-mono text-[10px] font-bold tracking-wider text-amber-800 uppercase">✦ QUOTE OF THE DAY</span>
+          <div class="rounded-2xl border border-amber-200/80 bg-amber-50/45 p-4">
+            <span class="font-mono text-[10px] font-bold tracking-wider text-amber-900 uppercase">✦ QUOTE OF THE DAY</span>
             <p id="dailyQuoteText" class="mt-1.5 text-xs italic leading-relaxed text-ink">“Consistency matters more to me than intensity.”</p>
             <span id="quoteAuthor" class="mt-1 block text-right font-mono text-[10px] text-ink-subtle">— Life Principle</span>
           </div>
         </div>
       </div>
 
-      <!-- Education Timeline (Interactive Modal Trigger) -->
-      <div id="journey" class="mt-10 border-t border-slate-100 pt-8">
+      <!-- Education Timeline (Tucked inside Profile Section) -->
+      <div class="mt-10 border-t border-stone-200/90 pt-8">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <span class="inline-flex items-center gap-1.5 rounded-full border border-rose-200 bg-rose-50/70 px-3 py-1 text-xs font-semibold text-rose-800">
+          <span class="inline-flex items-center gap-1.5 rounded-full border border-rose-200/90 bg-rose-50/70 px-3 py-1 text-xs font-semibold text-rose-900">
             <i data-lucide="graduation-cap" class="h-3.5 w-3.5"></i>
             <span>Education Timeline</span>
           </span>
@@ -352,19 +343,19 @@
 
         <div class="mt-5 grid gap-4 md:grid-cols-3">
           <div onclick="openEduModal()" class="clean-card cursor-pointer rounded-2xl p-5">
-            <span class="font-mono text-[10px] font-bold text-rose-600 uppercase">MARCH 2023 – FEB 2025</span>
+            <span class="font-mono text-[10px] font-bold text-rose-700 uppercase">MARCH 2023 – FEB 2025</span>
             <h3 class="mt-1 font-display text-base font-bold text-ink">Sijil Pelajaran Malaysia (SPM)</h3>
             <p class="mt-1 text-xs text-ink-muted">Pure Science Stream · MRSM Tun Ghafar Baba</p>
           </div>
 
           <div onclick="openEduModal()" class="clean-card cursor-pointer rounded-2xl p-5">
-            <span class="font-mono text-[10px] font-bold text-amber-600 uppercase">JUNE 2025 – MAY 2026</span>
+            <span class="font-mono text-[10px] font-bold text-amber-700 uppercase">JUNE 2025 – MAY 2026</span>
             <h3 class="mt-1 font-display text-base font-bold text-ink">Matriculation Programme (Pure Science)</h3>
             <p class="mt-1 text-xs text-ink-muted">1-Year Programme · Kolej Matrikulasi Negeri Sembilan</p>
           </div>
 
-          <div onclick="openEduModal()" class="clean-card cursor-pointer rounded-2xl border-rose-200 bg-rose-50/25 p-5">
-            <span class="inline-block rounded-full bg-rose-600 px-2 py-0.5 font-mono text-[10px] font-bold text-white uppercase">OCT 2026 – PRESENT</span>
+          <div onclick="openEduModal()" class="clean-card cursor-pointer rounded-2xl border-rose-300/80 bg-rose-50/35 p-5">
+            <span class="inline-block rounded-full bg-rose-700 px-2 py-0.5 font-mono text-[10px] font-bold text-white uppercase">OCT 2026 – PRESENT</span>
             <h3 class="mt-1.5 font-display text-base font-bold text-ink">Bachelor of Computer Science (Data Engineering)</h3>
             <p class="mt-1 text-xs text-ink-muted">Universiti Teknologi Malaysia (UTM), Johor Bahru</p>
           </div>
@@ -372,417 +363,389 @@
       </div>
     </section>
 
-    <!-- 2. SEMESTER 1 COURSES GRID -->
-    <section id="courses" class="reveal-item rounded-3xl border border-slate-200/90 bg-white/95 p-8 shadow-xs md:p-10">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <span class="font-mono text-xs font-bold tracking-wider text-rose-600 uppercase">ACADEMIC MODULES</span>
-          <h2 class="mt-1 font-display text-2xl font-bold text-ink sm:text-3xl">Semester 1 Courses (2026/2027)</h2>
-          <p class="mt-1 text-sm text-ink-muted">Click any course card below to view course details and jump directly to my GitHub Notes &amp; Exercises.</p>
-        </div>
+    <!-- 2. LEARNING JOURNEY SECTION (SCST1133 Topics — Same Structure as Syamimi's) -->
+    <section id="journey" class="reveal-item rounded-3xl border border-stone-300/80 bg-[#faf8f5]/95 p-8 shadow-xs md:p-10">
+      <div>
+        <span class="inline-flex items-center gap-1.5 rounded-full border border-purple-200/90 bg-purple-50/75 px-3 py-1 text-xs font-semibold text-purple-900">
+          <i data-lucide="compass" class="h-3.5 w-3.5"></i>
+          <span>SCST1133 Data Engineering Ecosystem</span>
+        </span>
+        <h2 class="mt-2 font-display text-2xl font-bold text-ink sm:text-3xl">Learning Journey</h2>
+        <p class="mt-1 text-sm text-ink-muted">How each module in SCST1133 shaped my understanding of end-to-end data engineering systems.</p>
       </div>
 
-      <!-- Color-Coded Course Grid -->
-      <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        <div role="button" tabindex="0" onclick="goToSection('scsc1013-details')" class="clean-card subject-box border-l-rose cursor-pointer rounded-2xl p-6 text-left">
+      <div class="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <!-- Topic 01 -->
+        <article class="clean-card rounded-2xl p-6">
           <div class="flex items-center justify-between">
-            <span class="font-mono text-xs font-bold text-rose-600">SCSC1013-01</span>
-            <i data-lucide="cpu" class="h-4 w-4 text-rose-500"></i>
+            <span class="rounded-full bg-rose-100/80 px-2.5 py-0.5 font-mono text-[10px] font-bold text-rose-800">01 · FOUNDATIONS</span>
+            <i data-lucide="layers" class="h-4 w-4 text-rose-600"></i>
           </div>
-          <h3 class="mt-2 font-display text-lg font-bold text-ink">Computer System and Organization</h3>
-          <span class="mt-4 inline-block font-mono text-[11px] font-semibold text-rose-600">Open Notes &amp; Exercises →</span>
-        </div>
+          <h3 class="mt-3 font-display text-lg font-bold text-ink">Data Landscape &amp; Tools</h3>
+          <p class="mt-2 text-xs leading-relaxed text-ink-muted">
+            Learned how data engineers bridge raw operational systems and analytics teams, practicing version control with GitHub alongside structured problem solving in C++ and HTML5.
+          </p>
+          <span class="mt-4 inline-block font-mono text-[10px] font-semibold text-ink-subtle">Role: GitHub Repo Setup &amp; Core Notes</span>
+        </article>
 
-        <div role="button" tabindex="0" onclick="goToSection('scse1013-details')" class="clean-card subject-box border-l-emerald cursor-pointer rounded-2xl p-6 text-left">
+        <!-- Topic 02 -->
+        <article class="clean-card rounded-2xl p-6">
           <div class="flex items-center justify-between">
-            <span class="font-mono text-xs font-bold text-emerald-600">SCSE1013-07</span>
-            <i data-lucide="terminal" class="h-4 w-4 text-emerald-500"></i>
+            <span class="rounded-full bg-purple-100/80 px-2.5 py-0.5 font-mono text-[10px] font-bold text-purple-800">02 · LIFECYCLE</span>
+            <i data-lucide="git-branch" class="h-4 w-4 text-purple-600"></i>
           </div>
-          <h3 class="mt-2 font-display text-lg font-bold text-ink">Fundamental Programming Concepts</h3>
-          <span class="mt-4 inline-block font-mono text-[11px] font-semibold text-emerald-600">Open Notes &amp; Exercises →</span>
-        </div>
+          <h3 class="mt-3 font-display text-lg font-bold text-ink">Data Engineering Lifecycle</h3>
+          <p class="mt-2 text-xs leading-relaxed text-ink-muted">
+            Mapped the five core stages—generation, storage, ingestion, transformation, and serving—through our Group 04 TikTok case study video and streaming QoS architecture analysis.
+          </p>
+          <span class="mt-4 inline-block font-mono text-[10px] font-semibold text-ink-subtle">Role: Case Study Research &amp; Video Production</span>
+        </article>
 
-        <div role="button" tabindex="0" onclick="goToSection('scss1013-details')" class="clean-card subject-box border-l-amber cursor-pointer rounded-2xl p-6 text-left">
+        <!-- Topic 03 -->
+        <article class="clean-card rounded-2xl p-6">
           <div class="flex items-center justify-between">
-            <span class="font-mono text-xs font-bold text-amber-600">SCSS1013-03</span>
-            <i data-lucide="sigma" class="h-4 w-4 text-amber-500"></i>
+            <span class="rounded-full bg-emerald-100/80 px-2.5 py-0.5 font-mono text-[10px] font-bold text-emerald-800">03 · ACQUISITION</span>
+            <i data-lucide="database" class="h-4 w-4 text-emerald-600"></i>
           </div>
-          <h3 class="mt-2 font-display text-lg font-bold text-ink">Discrete Structure</h3>
-          <span class="mt-4 inline-block font-mono text-[11px] font-semibold text-amber-600">Open Notes &amp; Exercises →</span>
-        </div>
+          <h3 class="mt-3 font-display text-lg font-bold text-ink">Data Acquisition &amp; Quality</h3>
+          <p class="mt-2 text-xs leading-relaxed text-ink-muted">
+            Explored how ingestion reliability, schema consistency, and Bronze-Silver-Gold Delta layering ensure downstream machine learning and BI dashboards receive trustworthy data.
+          </p>
+          <span class="mt-4 inline-block font-mono text-[10px] font-semibold text-ink-subtle">Status: Theory Completed · Lab Upcoming</span>
+        </article>
 
-        <div role="button" tabindex="0" onclick="goToSection('scst1053-details')" class="clean-card subject-box border-l-purple cursor-pointer rounded-2xl p-6 text-left">
+        <!-- Topic 04 -->
+        <article class="clean-card rounded-2xl p-6">
           <div class="flex items-center justify-between">
-            <span class="font-mono text-xs font-bold text-purple-600">SCST1053-03</span>
-            <i data-lucide="cloud" class="h-4 w-4 text-purple-500"></i>
+            <span class="rounded-full bg-amber-100/80 px-2.5 py-0.5 font-mono text-[10px] font-bold text-amber-800">04 · INDUSTRY</span>
+            <i data-lucide="briefcase" class="h-4 w-4 text-amber-600"></i>
           </div>
-          <h3 class="mt-2 font-display text-lg font-bold text-ink">Introduction to Cloud Computing</h3>
-          <span class="mt-4 inline-block font-mono text-[11px] font-semibold text-purple-600">Open Notes →</span>
-        </div>
+          <h3 class="mt-3 font-display text-lg font-bold text-ink">Industry Talks &amp; Visit</h3>
+          <p class="mt-2 text-xs leading-relaxed text-ink-muted">
+            Gained real-world insights from Dr. Zahari Othman (CenT-TI) on creative thinking and Mr. Muhammad Haziq (ORTECH) on enterprise analytics engineering and 8-step project delivery.
+          </p>
+          <span class="mt-4 inline-block font-mono text-[10px] font-semibold text-ink-subtle">Role: Academic Writing &amp; Activity Logs</span>
+        </article>
 
-        <div role="button" tabindex="0" onclick="goToSection('scst1133-details')" class="clean-card subject-box border-l-teal cursor-pointer rounded-2xl p-6 text-left">
+        <!-- Topic 05 -->
+        <article class="clean-card rounded-2xl p-6">
           <div class="flex items-center justify-between">
-            <span class="font-mono text-xs font-bold text-teal-600">SCST1133-01</span>
-            <i data-lucide="database" class="h-4 w-4 text-teal-500"></i>
+            <span class="rounded-full bg-sky-100/80 px-2.5 py-0.5 font-mono text-[10px] font-bold text-sky-800">05 · GOVERNANCE &amp; ETHICS</span>
+            <i data-lucide="shield-check" class="h-4 w-4 text-sky-600"></i>
           </div>
-          <h3 class="mt-2 font-display text-lg font-bold text-ink">Data Engineering Ecosystem</h3>
-          <span class="mt-4 inline-block font-mono text-[11px] font-semibold text-teal-600">Open Notes &amp; Exercises →</span>
-        </div>
+          <h3 class="mt-3 font-display text-lg font-bold text-ink">Governance, Privacy &amp; Ethics</h3>
+          <p class="mt-2 text-xs leading-relaxed text-ink-muted">
+            Understood why client data confidentiality, regulatory compliance in banking/financial pipelines, and GDPR-aligned anonymization are critical duties for every data engineer.
+          </p>
+          <span class="mt-4 inline-block font-mono text-[10px] font-semibold text-ink-subtle">Focus: Security &amp; Compliance Trade-offs</span>
+        </article>
 
-        <div role="button" tabindex="0" onclick="goToSection('ulrs1122-details')" class="clean-card subject-box border-l-sky cursor-pointer rounded-2xl p-6 text-left">
+        <!-- Topic 06 -->
+        <article class="clean-card rounded-2xl p-6">
           <div class="flex items-center justify-between">
-            <span class="font-mono text-xs font-bold text-sky-600">ULRS1122-24</span>
-            <i data-lucide="flag" class="h-4 w-4 text-sky-500"></i>
+            <span class="rounded-full bg-teal-100/80 px-2.5 py-0.5 font-mono text-[10px] font-bold text-teal-800">06 · DESIGN &amp; EMERGING</span>
+            <i data-lucide="sparkles" class="h-4 w-4 text-teal-600"></i>
           </div>
-          <h3 class="mt-2 font-display text-lg font-bold text-ink">Malaysian Nation-State Aspiration</h3>
-          <span class="mt-4 inline-block font-mono text-[11px] font-semibold text-sky-600">Open Notes &amp; Exercises →</span>
-        </div>
+          <h3 class="mt-3 font-display text-lg font-bold text-ink">Design Thinking &amp; Emerging Trends</h3>
+          <p class="mt-2 text-xs leading-relaxed text-ink-muted">
+            Preparing to apply human-centered Design Thinking, Higher-Order Thinking Skills (HOTS), and cloud-native workflows to solve real user problems in upcoming modules.
+          </p>
+          <span class="mt-4 inline-block font-mono text-[10px] font-semibold text-ink-subtle">Status: Next Milestone · Figma Project</span>
+        </article>
       </div>
     </section>
 
     <!-- 3. WORK & EVIDENCE SECTION (With Category Filters, Deck Mode & Modals) -->
-    <section id="work" class="reveal-item rounded-3xl border border-slate-200/90 bg-white/95 p-8 shadow-xs md:p-10">
+    <section id="work" class="reveal-item rounded-3xl border border-stone-300/80 bg-[#faf8f5]/95 p-8 shadow-xs md:p-10">
       <div class="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
         <div>
-          <span class="font-mono text-xs font-bold tracking-wider text-emerald-700 uppercase">COURSEWORK ARTIFACTS</span>
+          <span class="font-mono text-xs font-bold tracking-wider text-emerald-800 uppercase">COURSEWORK ARTIFACTS</span>
           <h2 class="mt-1 font-display text-2xl font-bold text-ink sm:text-3xl">Work &amp; Evidence</h2>
-          <p class="mt-1 text-sm text-ink-muted">Filter deliverables by category or click any card to inspect details and GitHub links.</p>
+          <p class="mt-1 text-sm text-ink-muted">Filter deliverables by category or click any card to inspect posters, reports, and videos.</p>
         </div>
 
         <!-- Filter & Deck Controls -->
         <div class="flex flex-wrap items-center gap-2" id="filters">
-          <button id="deckToggleBtn" type="button" class="wow-btn inline-flex items-center gap-1.5 rounded-full border border-berry-deep bg-rose-50 px-3.5 py-1.5 font-mono text-xs font-bold text-berry-deep">
+          <button id="deckToggleBtn" type="button" class="wow-btn inline-flex items-center gap-1.5 rounded-full border border-berry-deep bg-rose-50/80 px-3.5 py-1.5 font-mono text-xs font-bold text-berry-deep">
             <i data-lucide="layers" class="h-3.5 w-3.5"></i>
             <span>Deck Mode</span>
           </button>
           <button type="button" data-filter="all" class="filter-btn wow-btn rounded-full bg-ink px-3.5 py-1.5 font-mono text-xs font-semibold text-white">All</button>
-          <button type="button" data-filter="project" class="filter-btn wow-btn rounded-full border border-slate-200 bg-white px-3.5 py-1.5 font-mono text-xs font-semibold text-ink-muted hover:bg-rose-50 hover:text-berry-deep">Design &amp; Figma</button>
-          <button type="button" data-filter="talks" class="filter-btn wow-btn rounded-full border border-slate-200 bg-white px-3.5 py-1.5 font-mono text-xs font-semibold text-ink-muted hover:bg-purple-50 hover:text-plum-deep">Industry Talks</button>
-          <button type="button" data-filter="visit" class="filter-btn wow-btn rounded-full border border-slate-200 bg-white px-3.5 py-1.5 font-mono text-xs font-semibold text-ink-muted hover:bg-amber-50 hover:text-amber-800">Industry Visit</button>
-          <button type="button" data-filter="lifecycle" class="filter-btn wow-btn rounded-full border border-slate-200 bg-white px-3.5 py-1.5 font-mono text-xs font-semibold text-ink-muted hover:bg-teal-50 hover:text-teal-800">Lifecycle</button>
-          <button type="button" data-filter="data" class="filter-btn wow-btn rounded-full border border-slate-200 bg-white px-3.5 py-1.5 font-mono text-xs font-semibold text-ink-muted hover:bg-emerald-50 hover:text-emerald-800">Labs &amp; Code</button>
+          <button type="button" data-filter="talks" class="filter-btn wow-btn rounded-full border border-stone-300 bg-[#faf8f5] px-3.5 py-1.5 font-mono text-xs font-semibold text-ink-muted hover:bg-purple-50 hover:text-plum-deep">Industry Talks</button>
+          <button type="button" data-filter="lifecycle" class="filter-btn wow-btn rounded-full border border-stone-300 bg-[#faf8f5] px-3.5 py-1.5 font-mono text-xs font-semibold text-ink-muted hover:bg-teal-50 hover:text-teal-800">Lifecycle Video</button>
+          <button type="button" data-filter="project" class="filter-btn wow-btn rounded-full border border-stone-300 bg-[#faf8f5] px-3.5 py-1.5 font-mono text-xs font-semibold text-ink-muted hover:bg-rose-50 hover:text-berry-deep">Design &amp; Figma</button>
+          <button type="button" data-filter="visit" class="filter-btn wow-btn rounded-full border border-stone-300 bg-[#faf8f5] px-3.5 py-1.5 font-mono text-xs font-semibold text-ink-muted hover:bg-amber-50 hover:text-amber-800">Industry Visit</button>
+          <button type="button" data-filter="data" class="filter-btn wow-btn rounded-full border border-stone-300 bg-[#faf8f5] px-3.5 py-1.5 font-mono text-xs font-semibold text-ink-muted hover:bg-emerald-50 hover:text-emerald-800">Data Lab &amp; More</button>
         </div>
       </div>
 
       <div id="artifactsGrid" class="artifacts-grid mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        <!-- Artifact 1: Figma -->
-        <article role="button" tabindex="0" data-artifact-id="figma_proj" data-cat="project" class="clean-card art-item flex cursor-pointer flex-col justify-between rounded-2xl p-5">
-          <div>
-            <div class="flex items-center justify-between gap-2">
-              <span class="rounded-full bg-rose-50 px-2.5 py-0.5 font-mono text-[10px] font-bold text-rose-700">DESIGN THINKING</span>
-              <span class="font-mono text-[10px] text-ink-subtle">FIGMA · UX</span>
-            </div>
-            <h3 class="mt-3 font-display text-base font-bold text-ink">Figma Prototype &amp; Empathize Project</h3>
-            <p class="mt-1.5 text-xs leading-relaxed text-ink-muted">Human-centered problem solving, user empathy mapping, and low-fidelity wireframing.</p>
-          </div>
-          <div class="mt-4 flex items-center justify-between border-t border-slate-100 pt-3 font-mono text-xs font-bold text-rose-600">
-            <span>SCST1133</span>
-            <span>Inspect Artifact →</span>
-          </div>
-        </article>
-
-        <!-- Artifact 2: Industry Talks -->
+        <!-- Artifact 1: Industry Talks (Talk 1 & Talk 2 Completed, Talk 3 Future) -->
         <article role="button" tabindex="0" data-artifact-id="industry_talks" data-cat="talks" class="clean-card art-item flex cursor-pointer flex-col justify-between rounded-2xl p-5">
           <div>
             <div class="flex items-center justify-between gap-2">
-              <span class="rounded-full bg-purple-50 px-2.5 py-0.5 font-mono text-[10px] font-bold text-purple-700">INDUSTRY TALKS</span>
+              <span class="rounded-full bg-purple-100/80 px-2.5 py-0.5 font-mono text-[10px] font-bold text-purple-800">INDUSTRY TALKS</span>
               <span class="font-mono text-[10px] text-ink-subtle">TALK 1 · 2 · 3</span>
             </div>
-            <h3 class="mt-3 font-display text-base font-bold text-ink">Industry Talks Reflections</h3>
-            <p class="mt-1.5 text-xs leading-relaxed text-ink-muted">Summaries and takeaways from real-world data engineering and tech industry speakers.</p>
+            <h3 class="mt-3 font-display text-base font-bold text-ink">Industry Talks &amp; Academic Writing</h3>
+            <p class="mt-1.5 text-xs leading-relaxed text-ink-muted">Completed reports &amp; posters for Dr. Zahari Othman (Creative Thinking) and Mr. Muhammad Haziq (ORTECH), plus Talk 3 upcoming.</p>
           </div>
-          <div class="mt-4 flex items-center justify-between border-t border-slate-100 pt-3 font-mono text-xs font-bold text-plum-deep">
-            <span>3 Sessions</span>
+          <div class="mt-4 flex items-center justify-between border-t border-stone-200/80 pt-3 font-mono text-xs font-bold text-plum-deep">
+            <span>2 Completed · 1 Upcoming</span>
             <span>Open Talks →</span>
           </div>
         </article>
 
-        <!-- Artifact 3: Industry Visit -->
-        <article role="button" tabindex="0" data-artifact-id="industry_visit" data-cat="visit" class="clean-card art-item flex cursor-pointer flex-col justify-between rounded-2xl p-5">
-          <div>
-            <div class="flex items-center justify-between gap-2">
-              <span class="rounded-full bg-amber-50 px-2.5 py-0.5 font-mono text-[10px] font-bold text-amber-800">INDUSTRY VISIT</span>
-              <span class="font-mono text-[10px] text-ink-subtle">OBSERVATION</span>
-            </div>
-            <h3 class="mt-3 font-display text-base font-bold text-ink">Industry Visit &amp; Observations</h3>
-            <p class="mt-1.5 text-xs leading-relaxed text-ink-muted">Connecting classroom theory in data engineering and cloud computing to real enterprise environments.</p>
-          </div>
-          <div class="mt-4 flex items-center justify-between border-t border-slate-100 pt-3 font-mono text-xs font-bold text-amber-700">
-            <span>Field Insights</span>
-            <span>Inspect Artifact →</span>
-          </div>
-        </article>
-
-        <!-- Artifact 4: Lifecycle Video -->
+        <!-- Artifact 2: Data Engineering Lifecycle Video (TikTok Case Study) -->
         <article role="button" tabindex="0" data-artifact-id="lifecycle_video" data-cat="lifecycle" class="clean-card art-item flex cursor-pointer flex-col justify-between rounded-2xl p-5">
           <div>
             <div class="flex items-center justify-between gap-2">
-              <span class="rounded-full bg-teal-50 px-2.5 py-0.5 font-mono text-[10px] font-bold text-teal-700">LIFECYCLE VIDEO</span>
-              <span class="font-mono text-[10px] text-ink-subtle">PIPELINE</span>
+              <span class="rounded-full bg-teal-100/80 px-2.5 py-0.5 font-mono text-[10px] font-bold text-teal-800">LIFECYCLE VIDEO</span>
+              <span class="font-mono text-[10px] text-ink-subtle">TOPIC 03 · YOUTUBE</span>
             </div>
-            <h3 class="mt-3 font-display text-base font-bold text-ink">Data Engineering Lifecycle Video</h3>
-            <p class="mt-1.5 text-xs leading-relaxed text-ink-muted">Walking through the five stages: generation, storage, ingestion, transformation, and serving.</p>
+            <h3 class="mt-3 font-display text-base font-bold text-ink">Data Engineering Lifecycle: TikTok Case Study</h3>
+            <p class="mt-1.5 text-xs leading-relaxed text-ink-muted">Group 04 video presentation analyzing TikTok's real-time recommendation data flow across all five lifecycle stages.</p>
           </div>
-          <div class="mt-4 flex items-center justify-between border-t border-slate-100 pt-3 font-mono text-xs font-bold text-teal-700">
-            <span>SCST1133</span>
-            <span>Inspect Artifact →</span>
+          <div class="mt-4 flex items-center justify-between border-t border-stone-200/80 pt-3 font-mono text-xs font-bold text-teal-800">
+            <span>Completed · Video + PDF</span>
+            <span>Watch &amp; Inspect →</span>
           </div>
         </article>
 
-        <!-- Artifact 5: C++ & Cloud Labs -->
-        <article role="button" tabindex="0" data-artifact-id="cloud_lab" data-cat="data" class="clean-card art-item flex cursor-pointer flex-col justify-between rounded-2xl p-5">
+        <!-- Artifact 3: Figma Project (Future Outcome) -->
+        <article role="button" tabindex="0" data-artifact-id="figma_proj" data-cat="project" class="clean-card art-item flex cursor-pointer flex-col justify-between rounded-2xl p-5">
           <div>
             <div class="flex items-center justify-between gap-2">
-              <span class="rounded-full bg-emerald-50 px-2.5 py-0.5 font-mono text-[10px] font-bold text-emerald-700">PROGRAMMING LABS</span>
-              <span class="font-mono text-[10px] text-ink-subtle">C++ · CLOUD</span>
+              <span class="rounded-full bg-rose-100/80 px-2.5 py-0.5 font-mono text-[10px] font-bold text-rose-800">FUTURE OUTCOME</span>
+              <span class="font-mono text-[10px] text-ink-subtle">FIGMA · UX</span>
             </div>
-            <h3 class="mt-3 font-display text-base font-bold text-ink">C++ Problem Solving &amp; Cloud Labs</h3>
-            <p class="mt-1.5 text-xs leading-relaxed text-ink-muted">Structured C++ exercises covering control flows, functions, and arrays alongside cloud fundamentals.</p>
+            <h3 class="mt-3 font-display text-base font-bold text-ink">Design Thinking &amp; Figma Prototype</h3>
+            <p class="mt-1.5 text-xs leading-relaxed text-ink-muted">Planned module deliverable focusing on user empathy mapping, problem framing, and interactive UI wireframing.</p>
           </div>
-          <div class="mt-4 flex items-center justify-between border-t border-slate-100 pt-3 font-mono text-xs font-bold text-emerald-700">
-            <span>SCSE1013</span>
-            <span>Inspect Artifact →</span>
+          <div class="mt-4 flex items-center justify-between border-t border-stone-200/80 pt-3 font-mono text-xs font-bold text-rose-700">
+            <span>Upcoming Milestone</span>
+            <span>View Details →</span>
           </div>
         </article>
 
-        <!-- Artifact 6: Discrete & System Notes -->
+        <!-- Artifact 4: Industry Visit (Future Outcome) -->
+        <article role="button" tabindex="0" data-artifact-id="industry_visit" data-cat="visit" class="clean-card art-item flex cursor-pointer flex-col justify-between rounded-2xl p-5">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="rounded-full bg-amber-100/80 px-2.5 py-0.5 font-mono text-[10px] font-bold text-amber-800">FUTURE OUTCOME</span>
+              <span class="font-mono text-[10px] text-ink-subtle">FIELD VISIT</span>
+            </div>
+            <h3 class="mt-3 font-display text-base font-bold text-ink">Industry Visit &amp; Observations</h3>
+            <p class="mt-1.5 text-xs leading-relaxed text-ink-muted">Upcoming field observation to connect classroom data engineering architecture and cloud practices with live industry teams.</p>
+          </div>
+          <div class="mt-4 flex items-center justify-between border-t border-stone-200/80 pt-3 font-mono text-xs font-bold text-amber-800">
+            <span>Upcoming Milestone</span>
+            <span>View Details →</span>
+          </div>
+        </article>
+
+        <!-- Artifact 5: Data Acquisition & Quality Lab (Future Outcome) -->
+        <article role="button" tabindex="0" data-artifact-id="data_lab" data-cat="data" class="clean-card art-item flex cursor-pointer flex-col justify-between rounded-2xl p-5">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="rounded-full bg-emerald-100/80 px-2.5 py-0.5 font-mono text-[10px] font-bold text-emerald-800">FUTURE OUTCOME</span>
+              <span class="font-mono text-[10px] text-ink-subtle">CLEANING · ETL</span>
+            </div>
+            <h3 class="mt-3 font-display text-base font-bold text-ink">Data Acquisition &amp; Quality Lab</h3>
+            <p class="mt-1.5 text-xs leading-relaxed text-ink-muted">Upcoming hands-on lab on dataset ingestion, schema validation, handling missing values, and data quality checks.</p>
+          </div>
+          <div class="mt-4 flex items-center justify-between border-t border-stone-200/80 pt-3 font-mono text-xs font-bold text-emerald-800">
+            <span>Upcoming Milestone</span>
+            <span>View Details →</span>
+          </div>
+        </article>
+
+        <!-- Artifact 6: Selected Coursework Repository -->
         <article role="button" tabindex="0" data-artifact-id="other_work" data-cat="data" class="clean-card art-item flex cursor-pointer flex-col justify-between rounded-2xl p-5">
           <div>
             <div class="flex items-center justify-between gap-2">
-              <span class="rounded-full pill-sage px-2.5 py-0.5 font-mono text-[10px] font-bold">COURSEWORK</span>
-              <span class="font-mono text-[10px] text-ink-subtle">NOTES · LOGIC</span>
+              <span class="rounded-full pill-sage px-2.5 py-0.5 font-mono text-[10px] font-bold">REPOSITORY</span>
+              <span class="font-mono text-[10px] text-ink-subtle">GITHUB · NOTES</span>
             </div>
-            <h3 class="mt-3 font-display text-base font-bold text-ink">Discrete Structure &amp; System Notes</h3>
-            <p class="mt-1.5 text-xs leading-relaxed text-ink-muted">Mathematical logic practice, Boolean circuits, and computer organization summaries.</p>
+            <h3 class="mt-3 font-display text-base font-bold text-ink">Selected Coursework &amp; Activity Logs</h3>
+            <p class="mt-1.5 text-xs leading-relaxed text-ink-muted">Version-controlled semester notes, C++ programming exercises, and Group 04 GitHub activity logs.</p>
           </div>
-          <div class="mt-4 flex items-center justify-between border-t border-slate-100 pt-3 font-mono text-xs font-bold text-mint-deep">
-            <span>SCSS1013 · SCSC1013</span>
-            <span>Inspect Artifact →</span>
+          <div class="mt-4 flex items-center justify-between border-t border-stone-200/80 pt-3 font-mono text-xs font-bold text-mint-deep">
+            <span>@dqstna/semester1</span>
+            <span>Inspect Archive →</span>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- 4. REFLECTION SECTION -->
-    <section id="reflection" class="reveal-item rounded-3xl border border-slate-200/90 bg-white/95 p-8 shadow-xs md:p-10">
-      <span class="font-mono text-xs font-bold tracking-wider text-amber-700 uppercase">LEARNING JOURNAL</span>
-      <h2 class="mt-1 font-display text-2xl font-bold text-ink sm:text-3xl">Semester 1 Reflection</h2>
-      <p class="mt-3 text-sm leading-relaxed text-ink-muted sm:text-base">
-        Transitioning into the Bachelor of Computer Science (Data Engineering) programme at UTM has reshaped how I approach problem solving. From writing structured C++ logic and analyzing Boolean hardware circuits to understanding how raw data flows through an enterprise ecosystem, every module reinforces why consistency and curiosity matter more than rushing through concepts.
-      </p>
+    <!-- 4. IMPROVISED REFLECTION SECTION (4 Structured Cards Matching & Improving on Syamimi's Style) -->
+    <section id="reflection" class="reveal-item rounded-3xl border border-stone-300/80 bg-[#faf8f5]/95 p-8 shadow-xs md:p-10">
+      <div>
+        <span class="inline-flex items-center gap-1.5 rounded-full border border-amber-200/90 bg-amber-50/75 px-3 py-1 text-xs font-semibold text-amber-900">
+          <i data-lucide="sparkles" class="h-3.5 w-3.5"></i>
+          <span>CLO &amp; Personal Growth</span>
+        </span>
+        <h2 class="mt-2 font-display text-2xl font-bold text-ink sm:text-3xl">Reflection on Artifacts</h2>
+        <p class="mt-1 text-sm text-ink-muted">How each completed assignment and upcoming milestone connects theory, critical thinking, and real-world data engineering practice.</p>
+      </div>
+
+      <div class="mt-7 grid gap-5 md:grid-cols-2">
+        <!-- Reflection Card 01 -->
+        <article class="clean-card flex flex-col justify-between rounded-2xl p-6">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs font-bold text-purple-800">REFLECTION 01 · INDUSTRY TALK 1</span>
+              <span class="rounded-full bg-purple-100/80 px-2.5 py-0.5 font-mono text-[10px] font-bold text-purple-800">HOTS &amp; METACOGNITION</span>
+            </div>
+            <h3 class="mt-2.5 font-display text-lg font-bold text-ink">Creative Thinking &amp; Higher-Order Problem Solving</h3>
+            <p class="mt-2 text-xs leading-relaxed text-ink-muted">
+              Dr. Zahari Othman’s session shifted how I view technical problem solving—moving beyond memorizing syntax to practicing metacognition, questioning assumptions, and evaluating multiple solutions before writing code.
+            </p>
+            <p class="mt-2 text-xs leading-relaxed text-ink-muted">
+              In our Group 04 report, we applied Higher-Order Thinking Skills (HOTS) to real-time streaming Quality-of-Service (QoS) analytics, weighing GDPR IP anonymization against diagnostic speed across Bronze, Silver, and Gold Delta layers.
+            </p>
+          </div>
+          <div class="mt-4 rounded-xl border border-purple-200/80 bg-purple-50/55 p-3">
+            <span class="font-mono text-[10px] font-bold text-purple-900 uppercase">Key Impact</span>
+            <p class="mt-0.5 text-xs font-medium text-ink">Learned to pair human critical judgment with AI tools rather than relying on automated answers blindly.</p>
+          </div>
+        </article>
+
+        <!-- Reflection Card 02 -->
+        <article class="clean-card flex flex-col justify-between rounded-2xl p-6">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs font-bold text-amber-800">REFLECTION 02 · INDUSTRY TALK 2</span>
+              <span class="rounded-full bg-amber-100/80 px-2.5 py-0.5 font-mono text-[10px] font-bold text-amber-800">ENTERPRISE WORKFLOW</span>
+            </div>
+            <h3 class="mt-2.5 font-display text-lg font-bold text-ink">Analytics Engineering &amp; Project Governance at ORTECH</h3>
+            <p class="mt-2 text-xs leading-relaxed text-ink-muted">
+              Mr. Muhammad Haziq’s case study on ORTECH showed that enterprise data engineering is built on trust, strict client confidentiality, and structured execution—not just technical pipelines alone.
+            </p>
+            <p class="mt-2 text-xs leading-relaxed text-ink-muted">
+              Studying ORTECH’s 8-step delivery lifecycle—from Engagement and Discovery to Build, Validation, and Closure—taught our team how clear scope definition and GitHub activity logs keep multi-member assignments aligned.
+            </p>
+          </div>
+          <div class="mt-4 rounded-xl border border-amber-200/80 bg-amber-50/55 p-3">
+            <span class="font-mono text-[10px] font-bold text-amber-900 uppercase">Key Impact</span>
+            <p class="mt-0.5 text-xs font-medium text-ink">Adopted structured task tracking and client-first problem framing for collaborative coursework.</p>
+          </div>
+        </article>
+
+        <!-- Reflection Card 03 -->
+        <article class="clean-card flex flex-col justify-between rounded-2xl p-6">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs font-bold text-teal-800">REFLECTION 03 · CASE STUDY VIDEO</span>
+              <span class="rounded-full bg-teal-100/80 px-2.5 py-0.5 font-mono text-[10px] font-bold text-teal-800">LIFECYCLE ARCHITECTURE</span>
+            </div>
+            <h3 class="mt-2.5 font-display text-lg font-bold text-ink">Mapping the Data Engineering Lifecycle on TikTok</h3>
+            <p class="mt-2 text-xs leading-relaxed text-ink-muted">
+              Producing our Group 04 TikTok case study video challenged us to translate high-volume user interactions—views, watch time, and likes—into a clear explanation of generation, storage, ingestion, transformation, and serving.
+            </p>
+            <p class="mt-2 text-xs leading-relaxed text-ink-muted">
+              Breaking complex streaming architectures into concise visual segments required close team coordination and taught me how each stage depends on clean, low-latency handoffs.
+            </p>
+          </div>
+          <div class="mt-4 rounded-xl border border-teal-200/80 bg-teal-50/55 p-3">
+            <span class="font-mono text-[10px] font-bold text-teal-900 uppercase">Key Impact</span>
+            <p class="mt-0.5 text-xs font-medium text-ink">Strengthened my ability to explain end-to-end data pipelines visually and concisely.</p>
+          </div>
+        </article>
+
+        <!-- Reflection Card 04 -->
+        <article class="clean-card flex flex-col justify-between rounded-2xl p-6">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs font-bold text-rose-800">REFLECTION 04 · UPCOMING MILESTONES</span>
+              <span class="rounded-full bg-rose-100/80 px-2.5 py-0.5 font-mono text-[10px] font-bold text-rose-800">FUTURE OUTCOMES</span>
+            </div>
+            <h3 class="mt-2.5 font-display text-lg font-bold text-ink">From Foundations to Hands-On Design &amp; Data Labs</h3>
+            <p class="mt-2 text-xs leading-relaxed text-ink-muted">
+              While our Design Thinking Figma prototype, Data Acquisition &amp; Quality Lab, Industry Visit, and Industry Talk 3 are scheduled for upcoming weeks, the analytical habits built in Semester 1 have prepared me for them.
+            </p>
+            <p class="mt-2 text-xs leading-relaxed text-ink-muted">
+              My goal for these upcoming deliverables is to combine user-centered design empathy with rigorous data validation and version-controlled documentation on GitHub.
+            </p>
+          </div>
+          <div class="mt-4 rounded-xl border border-rose-200/80 bg-rose-50/55 p-3">
+            <span class="font-mono text-[10px] font-bold text-rose-900 uppercase">Key Impact</span>
+            <p class="mt-0.5 text-xs font-medium text-ink">Established a consistent workflow ready to scale into Python, SQL, and cloud data projects.</p>
+          </div>
+        </article>
+      </div>
     </section>
 
-    <!-- 5. SUMMARY & METRICS -->
-    <section id="summary" class="reveal-item rounded-3xl border border-slate-200/90 bg-white/95 p-8 shadow-xs md:p-10">
-      <span class="font-mono text-xs font-bold tracking-wider text-purple-700 uppercase">AT A GLANCE</span>
-      <h2 class="mt-1 font-display text-2xl font-bold text-ink sm:text-3xl">Academic &amp; Technical Summary</h2>
-      <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <div class="clean-card rounded-2xl bg-slate-50/70 p-4 text-center">
-          <span class="font-display text-2xl font-bold text-rose-600">6</span>
-          <span class="mt-1 block text-xs font-semibold text-ink-muted">Core Courses Enrolled</span>
+    <!-- 5. COURSE LEARNING SUMMARY & SOURCES -->
+    <section id="summary" class="reveal-item rounded-3xl border border-stone-300/80 bg-[#faf8f5]/95 p-8 shadow-xs md:p-10">
+      <span class="font-mono text-xs font-bold tracking-wider text-purple-800 uppercase">SYNTHESIS &amp; ROADMAP</span>
+      <h2 class="mt-1 font-display text-2xl font-bold text-ink sm:text-3xl">Course Learning Summary</h2>
+
+      <div class="mt-6 grid gap-5 md:grid-cols-3">
+        <div class="clean-card rounded-2xl p-5">
+          <span class="font-mono text-[10px] font-bold text-rose-700 uppercase">01 · CORE TAKEAWAY</span>
+          <h3 class="mt-1.5 font-display text-base font-bold text-ink">End-to-End Systems Mindset</h3>
+          <p class="mt-2 text-xs leading-relaxed text-ink-muted">
+            Data engineering connects business questions, ethical governance, and reliable infrastructure—turning raw events into actionable intelligence.
+          </p>
         </div>
-        <div class="clean-card rounded-2xl bg-slate-50/70 p-4 text-center">
-          <span class="font-display text-2xl font-bold text-emerald-600">C++ / HTML5</span>
-          <span class="mt-1 block text-xs font-semibold text-ink-muted">Primary Languages</span>
+
+        <div class="clean-card rounded-2xl p-5">
+          <span class="font-mono text-[10px] font-bold text-emerald-700 uppercase">02 · SKILLS DEVELOPED</span>
+          <h3 class="mt-1.5 font-display text-base font-bold text-ink">Technical &amp; Collaborative Growth</h3>
+          <p class="mt-2 text-xs leading-relaxed text-ink-muted">
+            Improved structured programming in C++ and HTML5, GitHub activity logging, academic technical writing, and visual case-study presentation.
+          </p>
         </div>
-        <div class="clean-card rounded-2xl bg-slate-50/70 p-4 text-center">
-          <span class="font-display text-2xl font-bold text-purple-600">GitHub</span>
-          <span class="mt-1 block text-xs font-semibold text-ink-muted">Version-Controlled Notes</span>
+
+        <div class="clean-card rounded-2xl p-5">
+          <span class="font-mono text-[10px] font-bold text-purple-700 uppercase">03 · NEXT STEPS</span>
+          <h3 class="mt-1.5 font-display text-base font-bold text-ink">Upcoming Year 1–2 Focus</h3>
+          <p class="mt-2 text-xs leading-relaxed text-ink-muted">
+            Complete the Figma prototype and data quality labs, then deepen hands-on skills in Python, SQL querying, and cloud data warehouses.
+          </p>
         </div>
-        <div class="clean-card rounded-2xl bg-slate-50/70 p-4 text-center">
-          <span class="font-display text-2xl font-bold text-amber-600">UTM</span>
-          <span class="mt-1 block text-xs font-semibold text-ink-muted">Faculty of Computing</span>
-        </div>
+      </div>
+
+      <!-- Sources & Acknowledgements -->
+      <div class="mt-6 rounded-2xl border border-stone-200/90 bg-[#f3f0ea]/80 p-5">
+        <span class="font-mono text-[10px] font-bold tracking-wider text-ink uppercase">SOURCES &amp; ACKNOWLEDGEMENTS</span>
+        <p class="mt-1.5 text-xs leading-relaxed text-ink-muted">
+          Special thanks to <strong class="font-semibold text-ink">Dr. Aryati Bakri</strong> (SCST1133 Lecturer, Faculty of Computing, UTM), industry speakers <strong class="font-semibold text-ink">Dr. Zahari Othman</strong> (Director, CenT-TI) and <strong class="font-semibold text-ink">Mr. Muhammad Haziq</strong> (Manager, Analytics Engineering, ORTECH), and Group 04 teammates <strong class="font-semibold text-ink">Darwisy, Dayana Qistina, and Nurin Adriana</strong>.
+        </p>
       </div>
     </section>
 
   </main>
 
   <!-- ========================================================= -->
-  <!-- DEDICATED FULL-SCREEN SUBJECT DETAIL VIEWS (ON CLICK)     -->
-  <!-- ========================================================= -->
-  <div id="subjectViewsContainer" class="relative z-10 mx-auto max-w-5xl px-6 py-10">
-
-    <!-- 1. SCSC1013-01 -->
-    <section id="scsc1013-details" class="subject-section hidden rounded-3xl border border-slate-200 bg-white p-8 shadow-sm">
-      <button type="button" onclick="goBackHome()" class="wow-btn mb-6 inline-flex items-center gap-2 rounded-full bg-rose-50 px-4 py-2 font-mono text-xs font-bold text-rose-700 hover:bg-rose-100">← Back to Home</button>
-      <span class="block font-mono text-xs font-bold text-rose-600">SCSC1013-01</span>
-      <h2 class="mt-1 font-display text-3xl font-bold text-ink">Computer System and Organization</h2>
-      <p class="mt-2 text-sm text-ink-muted"><strong>Cohort:</strong> 2026/2027 · Universiti Teknologi Malaysia (UTM)</p>
-
-      <h3 class="mt-6 font-display text-lg font-bold text-ink">Course Overview</h3>
-      <p class="mt-1 text-sm text-ink-muted">Covers fundamental computer hardware architecture, number systems, Boolean logic, instruction execution, and memory organization.</p>
-
-      <h3 class="mt-6 font-display text-lg font-bold text-ink">Coursework &amp; GitHub Links</h3>
-      <div class="mt-3 grid gap-4 sm:grid-cols-2">
-        <a href="https://github.com/dqstna/semester1/tree/main/SCSC1013%20-%20Computer%20System%20Organization/Notes" target="_blank" rel="noopener noreferrer" class="clean-card rounded-2xl border-rose-200 bg-rose-50/40 p-4 hover:bg-rose-50">
-          <div class="font-display text-base font-bold text-ink">Lecture Notes</div>
-          <p class="mt-1 text-xs text-ink-muted">Slides &amp; chapter summaries</p>
-          <span class="mt-3 inline-block font-mono text-xs font-bold text-rose-600 underline">Open Notes on GitHub →</span>
-        </a>
-
-        <a href="https://github.com/dqstna/semester1/tree/main/SCSC1013%20-%20Computer%20System%20Organization/Exercises" target="_blank" rel="noopener noreferrer" class="clean-card rounded-2xl border-rose-200 bg-rose-50/40 p-4 hover:bg-rose-50">
-          <div class="font-display text-base font-bold text-ink">Exercises &amp; Labs</div>
-          <p class="mt-1 text-xs text-ink-muted">Logic gates &amp; lab worksheets</p>
-          <span class="mt-3 inline-block font-mono text-xs font-bold text-rose-600 underline">Open Exercises on GitHub →</span>
-        </a>
-      </div>
-    </section>
-
-    <!-- 2. SCSE1013-07 -->
-    <section id="scse1013-details" class="subject-section hidden rounded-3xl border border-slate-200 bg-white p-8 shadow-sm">
-      <button type="button" onclick="goBackHome()" class="wow-btn mb-6 inline-flex items-center gap-2 rounded-full bg-emerald-50 px-4 py-2 font-mono text-xs font-bold text-emerald-700 hover:bg-emerald-100">← Back to Home</button>
-      <span class="block font-mono text-xs font-bold text-emerald-600">SCSE1013-07</span>
-      <h2 class="mt-1 font-display text-3xl font-bold text-ink">Fundamental Programming Concepts</h2>
-      <p class="mt-2 text-sm text-ink-muted"><strong>Cohort:</strong> 2026/2027 · Universiti Teknologi Malaysia (UTM)</p>
-
-      <h3 class="mt-6 font-display text-lg font-bold text-ink">Course Overview</h3>
-      <p class="mt-1 text-sm text-ink-muted">Equips students with structured problem-solving skills using C++, covering flowcharts, control structures, functions, and arrays.</p>
-
-      <h3 class="mt-6 font-display text-lg font-bold text-ink">Coursework &amp; GitHub Links</h3>
-      <div class="mt-3 grid gap-4 sm:grid-cols-2">
-        <a href="https://github.com/dqstna/semester1/tree/main/SCSE1013%20-%20Fundamental%20Programming%20Concept/Notes" target="_blank" rel="noopener noreferrer" class="clean-card rounded-2xl border-emerald-200 bg-emerald-50/40 p-4 hover:bg-emerald-50">
-          <div class="font-display text-base font-bold text-ink">Lecture Notes</div>
-          <p class="mt-1 text-xs text-ink-muted">C++ syntax &amp; algorithm notes</p>
-          <span class="mt-3 inline-block font-mono text-xs font-bold text-emerald-700 underline">Open Notes on GitHub →</span>
-        </a>
-
-        <a href="https://github.com/dqstna/semester1/tree/main/SCSE1013%20-%20Fundamental%20Programming%20Concept/Exercises" target="_blank" rel="noopener noreferrer" class="clean-card rounded-2xl border-emerald-200 bg-emerald-50/40 p-4 hover:bg-emerald-50">
-          <div class="font-display text-base font-bold text-ink">Coding Exercises</div>
-          <p class="mt-1 text-xs text-ink-muted">Lab codes &amp; C++ problem sets</p>
-          <span class="mt-3 inline-block font-mono text-xs font-bold text-emerald-700 underline">Open Exercises on GitHub →</span>
-        </a>
-      </div>
-    </section>
-
-    <!-- 3. SCSS1013-03 -->
-    <section id="scss1013-details" class="subject-section hidden rounded-3xl border border-slate-200 bg-white p-8 shadow-sm">
-      <button type="button" onclick="goBackHome()" class="wow-btn mb-6 inline-flex items-center gap-2 rounded-full bg-amber-50 px-4 py-2 font-mono text-xs font-bold text-amber-700 hover:bg-amber-100">← Back to Home</button>
-      <span class="block font-mono text-xs font-bold text-amber-600">SCSS1013-03</span>
-      <h2 class="mt-1 font-display text-3xl font-bold text-ink">Discrete Structure</h2>
-      <p class="mt-2 text-sm text-ink-muted"><strong>Cohort:</strong> 2026/2027 · Universiti Teknologi Malaysia (UTM)</p>
-
-      <h3 class="mt-6 font-display text-lg font-bold text-ink">Course Overview</h3>
-      <p class="mt-1 text-sm text-ink-muted">Introduces mathematical foundations for computer science including set theory, logic, relations, functions, counting, and graph theory.</p>
-
-      <h3 class="mt-6 font-display text-lg font-bold text-ink">Coursework &amp; GitHub Links</h3>
-      <div class="mt-3 grid gap-4 sm:grid-cols-2">
-        <a href="https://github.com/dqstna/semester1/tree/main/SCSS1013%20-%20Discrete%20Structure/Notes" target="_blank" rel="noopener noreferrer" class="clean-card rounded-2xl border-amber-200 bg-amber-50/40 p-4 hover:bg-amber-50">
-          <div class="font-display text-base font-bold text-ink">Lecture Notes</div>
-          <p class="mt-1 text-xs text-ink-muted">Set theory, logic &amp; graph notes</p>
-          <span class="mt-3 inline-block font-mono text-xs font-bold text-amber-700 underline">Open Notes on GitHub →</span>
-        </a>
-
-        <a href="https://github.com/dqstna/semester1/tree/main/SCSS1013%20-%20Discrete%20Structure/Exercises" target="_blank" rel="noopener noreferrer" class="clean-card rounded-2xl border-amber-200 bg-amber-50/40 p-4 hover:bg-amber-50">
-          <div class="font-display text-base font-bold text-ink">Tutorial Exercises</div>
-          <p class="mt-1 text-xs text-ink-muted">Proofs &amp; discrete math practice</p>
-          <span class="mt-3 inline-block font-mono text-xs font-bold text-amber-700 underline">Open Exercises on GitHub →</span>
-        </a>
-      </div>
-    </section>
-
-    <!-- 4. SCST1053-03 -->
-    <section id="scst1053-details" class="subject-section hidden rounded-3xl border border-slate-200 bg-white p-8 shadow-sm">
-      <button type="button" onclick="goBackHome()" class="wow-btn mb-6 inline-flex items-center gap-2 rounded-full bg-purple-50 px-4 py-2 font-mono text-xs font-bold text-purple-700 hover:bg-purple-100">← Back to Home</button>
-      <span class="block font-mono text-xs font-bold text-purple-600">SCST1053-03</span>
-      <h2 class="mt-1 font-display text-3xl font-bold text-ink">Introduction to Cloud Computing</h2>
-      <p class="mt-2 text-sm text-ink-muted"><strong>Cohort:</strong> 2026/2027 · Universiti Teknologi Malaysia (UTM)</p>
-
-      <h3 class="mt-6 font-display text-lg font-bold text-ink">Course Overview</h3>
-      <p class="mt-1 text-sm text-ink-muted">Explores cloud service models (IaaS, PaaS, SaaS), virtualization, cloud storage, and scalable deployment architectures.</p>
-
-      <h3 class="mt-6 font-display text-lg font-bold text-ink">Coursework &amp; GitHub Links</h3>
-      <div class="mt-3 grid gap-4">
-        <a href="https://github.com/dqstna/semester1/tree/main/SCST1053%20-%20Introduction%20to%20Cloud%20Computing/Notes" target="_blank" rel="noopener noreferrer" class="clean-card rounded-2xl border-purple-200 bg-purple-50/40 p-4 hover:bg-purple-50">
-          <div class="font-display text-base font-bold text-ink">Lecture Notes</div>
-          <p class="mt-1 text-xs text-ink-muted">Cloud models &amp; virtualization</p>
-          <span class="mt-3 inline-block font-mono text-xs font-bold text-purple-700 underline">Open Notes on GitHub →</span>
-        </a>
-      </div>
-    </section>
-
-    <!-- 5. SCST1133-01 -->
-    <section id="scst1133-details" class="subject-section hidden rounded-3xl border border-slate-200 bg-white p-8 shadow-sm">
-      <button type="button" onclick="goBackHome()" class="wow-btn mb-6 inline-flex items-center gap-2 rounded-full bg-teal-50 px-4 py-2 font-mono text-xs font-bold text-teal-700 hover:bg-teal-100">← Back to Home</button>
-      <span class="block font-mono text-xs font-bold text-teal-600">SCST1133-01</span>
-      <h2 class="mt-1 font-display text-3xl font-bold text-ink">Data Engineering Ecosystem</h2>
-      <p class="mt-2 text-sm text-ink-muted"><strong>Cohort:</strong> 2026/2027 · Universiti Teknologi Malaysia (UTM)</p>
-
-      <h3 class="mt-6 font-display text-lg font-bold text-ink">Course Overview</h3>
-      <p class="mt-1 text-sm text-ink-muted">Covers the modern data landscape, data engineering lifecycle, data quality, governance, industry talks, and design thinking projects.</p>
-
-      <h3 class="mt-6 font-display text-lg font-bold text-ink">Coursework &amp; GitHub Links</h3>
-      <div class="mt-3 grid gap-4 sm:grid-cols-2">
-        <a href="https://github.com/dqstna/semester1/tree/main/SCST1133%20-%20Data%20Engineering%20Ecosystem/Notes" target="_blank" rel="noopener noreferrer" class="clean-card rounded-2xl border-teal-200 bg-teal-50/40 p-4 hover:bg-teal-50">
-          <div class="font-display text-base font-bold text-ink">Lecture Notes</div>
-          <p class="mt-1 text-xs text-ink-muted">Data lifecycle &amp; ecosystem notes</p>
-          <span class="mt-3 inline-block font-mono text-xs font-bold text-teal-700 underline">Open Notes on GitHub →</span>
-        </a>
-
-        <a href="https://github.com/dqstna/semester1/tree/main/SCST1133%20-%20Data%20Engineering%20Ecosystem/Exercises" target="_blank" rel="noopener noreferrer" class="clean-card rounded-2xl border-teal-200 bg-teal-50/40 p-4 hover:bg-teal-50">
-          <div class="font-display text-base font-bold text-ink">Case Studies &amp; Exercises</div>
-          <p class="mt-1 text-xs text-ink-muted">Industry talks &amp; data exercises</p>
-          <span class="mt-3 inline-block font-mono text-xs font-bold text-teal-700 underline">Open Exercises on GitHub →</span>
-        </a>
-      </div>
-    </section>
-
-    <!-- 6. ULRS1122-24 -->
-    <section id="ulrs1122-details" class="subject-section hidden rounded-3xl border border-slate-200 bg-white p-8 shadow-sm">
-      <button type="button" onclick="goBackHome()" class="wow-btn mb-6 inline-flex items-center gap-2 rounded-full bg-sky-50 px-4 py-2 font-mono text-xs font-bold text-sky-700 hover:bg-sky-100">← Back to Home</button>
-      <span class="block font-mono text-xs font-bold text-sky-600">ULRS1122-24</span>
-      <h2 class="mt-1 font-display text-3xl font-bold text-ink">Malaysian Nation-State Aspiration</h2>
-      <p class="mt-2 text-sm text-ink-muted"><strong>Cohort:</strong> 2026/2027 · Universiti Teknologi Malaysia (UTM)</p>
-
-      <h3 class="mt-6 font-display text-lg font-bold text-ink">Course Overview</h3>
-      <p class="mt-1 text-sm text-ink-muted">Examines nation-building, civic values, social unity, and national development aspirations in Malaysia.</p>
-
-      <h3 class="mt-6 font-display text-lg font-bold text-ink">Coursework &amp; GitHub Links</h3>
-      <div class="mt-3 grid gap-4 sm:grid-cols-2">
-        <a href="https://github.com/dqstna/semester1/tree/main/ULRS1122%20-%20Malaysian%20Nation-State%20Aspiration/Notes" target="_blank" rel="noopener noreferrer" class="clean-card rounded-2xl border-sky-200 bg-sky-50/40 p-4 hover:bg-sky-50">
-          <div class="font-display text-base font-bold text-ink">Lecture Notes</div>
-          <p class="mt-1 text-xs text-ink-muted">History &amp; civic topics</p>
-          <span class="mt-3 inline-block font-mono text-xs font-bold text-sky-700 underline">Open Notes on GitHub →</span>
-        </a>
-
-        <a href="https://github.com/dqstna/semester1/tree/main/ULRS1122%20-%20Malaysian%20Nation-State%20Aspiration/Exercises" target="_blank" rel="noopener noreferrer" class="clean-card rounded-2xl border-sky-200 bg-sky-50/40 p-4 hover:bg-sky-50">
-          <div class="font-display text-base font-bold text-ink">Reflections &amp; Exercises</div>
-          <p class="mt-1 text-xs text-ink-muted">Discussions &amp; coursework tasks</p>
-          <span class="mt-3 inline-block font-mono text-xs font-bold text-sky-700 underline">Open Exercises on GitHub →</span>
-        </a>
-      </div>
-    </section>
-
-  </div>
-
-  <!-- ========================================================= -->
   <!-- EDUCATION MODAL                                           -->
   <!-- ========================================================= -->
   <div id="eduModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/55 p-4 backdrop-blur-xs">
-    <div class="relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-rose-200 bg-white p-6 shadow-2xl sm:p-8">
+    <div class="relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-stone-300 bg-[#faf8f5] p-6 shadow-2xl sm:p-8">
       <button id="closeEduModal" type="button" class="wow-btn absolute right-5 top-5 rounded-full border border-rose-200 bg-rose-50 p-2 text-berry-deep hover:bg-rose-100" aria-label="Close education modal">
         <i data-lucide="x" class="h-4 w-4"></i>
       </button>
-      <span class="inline-block rounded-full bg-rose-50 px-3 py-1 font-mono text-xs font-semibold text-berry-deep">✦ EDUCATION DETAILS</span>
+      <span class="inline-block rounded-full bg-rose-100/80 px-3 py-1 font-mono text-xs font-semibold text-berry-deep">✦ EDUCATION DETAILS</span>
       <h3 class="mt-3 font-display text-2xl font-bold text-ink">Academic Background</h3>
 
       <div class="mt-5 space-y-4">
-        <div class="rounded-2xl border border-rose-100 bg-rose-50/35 p-4">
-          <span class="font-mono text-[10px] font-bold text-rose-600 uppercase">MARCH 2023 – FEB 2025</span>
+        <div class="rounded-2xl border border-rose-200/70 bg-rose-50/40 p-4">
+          <span class="font-mono text-[10px] font-bold text-rose-700 uppercase">MARCH 2023 – FEB 2025</span>
           <h4 class="mt-1 font-display text-base font-bold text-ink">Sijil Pelajaran Malaysia (SPM)</h4>
-          <p class="text-xs font-semibold text-rose-700">MRSM Tun Ghafar Baba · Pure Science Stream</p>
+          <p class="text-xs font-semibold text-rose-800">MRSM Tun Ghafar Baba · Pure Science Stream</p>
           <p class="mt-1 text-xs text-ink-muted">Completed secondary education in the Pure Science stream, building strong foundations in mathematics, physics, and analytical reasoning.</p>
         </div>
 
-        <div class="rounded-2xl border border-amber-100 bg-amber-50/35 p-4">
-          <span class="font-mono text-[10px] font-bold text-amber-600 uppercase">JUNE 2025 – MAY 2026</span>
+        <div class="rounded-2xl border border-amber-200/70 bg-amber-50/40 p-4">
+          <span class="font-mono text-[10px] font-bold text-amber-700 uppercase">JUNE 2025 – MAY 2026</span>
           <h4 class="mt-1 font-display text-base font-bold text-ink">Matriculation Programme (Pure Science)</h4>
-          <p class="text-xs font-semibold text-amber-700">Kolej Matrikulasi Negeri Sembilan · 1-Year Programme</p>
+          <p class="text-xs font-semibold text-amber-800">Kolej Matrikulasi Negeri Sembilan · 1-Year Programme</p>
           <p class="mt-1 text-xs text-ink-muted">Completed the intensive 1-year Pure Science matriculation programme prior to entering university.</p>
         </div>
 
-        <div class="rounded-2xl border-2 border-rose-300 bg-rose-50/40 p-4">
-          <span class="inline-block rounded-full bg-rose-600 px-2 py-0.5 font-mono text-[10px] font-bold text-white uppercase">OCT 2026 – PRESENT</span>
+        <div class="rounded-2xl border-2 border-rose-300 bg-rose-50/50 p-4">
+          <span class="inline-block rounded-full bg-rose-700 px-2 py-0.5 font-mono text-[10px] font-bold text-white uppercase">OCT 2026 – PRESENT</span>
           <h4 class="mt-1.5 font-display text-base font-bold text-ink">Bachelor of Computer Science (Data Engineering) with Honours</h4>
           <p class="text-xs font-semibold text-berry-deep">Universiti Teknologi Malaysia (UTM), Johor Bahru</p>
           <p class="mt-1 text-xs text-ink-muted">First-year undergraduate at the Faculty of Computing, focusing on software engineering fundamentals, data ecosystems, and cloud infrastructure.</p>
@@ -795,19 +758,24 @@
   <!-- ARTIFACT DETAIL MODAL                                     -->
   <!-- ========================================================= -->
   <div id="artModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/55 p-4 backdrop-blur-xs">
-    <div class="relative max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-3xl border border-rose-200 bg-white p-6 shadow-2xl sm:p-8">
+    <div class="relative max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-3xl border border-stone-300 bg-[#faf8f5] p-6 shadow-2xl sm:p-8">
       <button id="closeModal" type="button" class="wow-btn absolute right-5 top-5 rounded-full border border-rose-200 bg-rose-50 p-2 text-berry-deep hover:bg-rose-100" aria-label="Close modal">
         <i data-lucide="x" class="h-4 w-4"></i>
       </button>
 
-      <span id="modalBadge" class="inline-block rounded-full bg-rose-50 px-3 py-1 font-mono text-xs font-semibold text-berry-deep">ARTIFACT</span>
+      <span id="modalBadge" class="inline-block rounded-full bg-rose-100/80 px-3 py-1 font-mono text-xs font-semibold text-berry-deep">ARTIFACT</span>
       <h3 id="modalTitle" class="mt-3 font-display text-2xl font-bold text-ink">Artifact Title</h3>
 
       <!-- Industry Talks Session Switcher -->
       <div id="talkTabs" class="mt-4 hidden flex-wrap gap-2">
-        <button type="button" data-talk="talk1" class="talk-tab-btn wow-btn rounded-full bg-plum-deep px-4 py-1.5 font-mono text-xs font-semibold text-white">Industry Talk 1</button>
-        <button type="button" data-talk="talk2" class="talk-tab-btn wow-btn rounded-full border border-plum-petal bg-plum-soft px-4 py-1.5 font-mono text-xs font-semibold text-plum-deep">Industry Talk 2</button>
-        <button type="button" data-talk="talk3" class="talk-tab-btn wow-btn rounded-full border border-plum-petal bg-plum-soft px-4 py-1.5 font-mono text-xs font-semibold text-plum-deep">Industry Talk 3</button>
+        <button type="button" data-talk="talk1" class="talk-tab-btn wow-btn rounded-full bg-plum-deep px-4 py-1.5 font-mono text-xs font-semibold text-white">Talk 1: Creative Thinking</button>
+        <button type="button" data-talk="talk2" class="talk-tab-btn wow-btn rounded-full border border-plum-petal bg-plum-soft px-4 py-1.5 font-mono text-xs font-semibold text-plum-deep">Talk 2: ORTECH</button>
+        <button type="button" data-talk="talk3" class="talk-tab-btn wow-btn rounded-full border border-plum-petal bg-plum-soft px-4 py-1.5 font-mono text-xs font-semibold text-plum-deep">Talk 3: Future</button>
+      </div>
+
+      <!-- Optional Poster Preview -->
+      <div id="modalPosterWrap" class="mt-4 hidden overflow-hidden rounded-2xl border border-stone-300 bg-stone-100">
+        <img id="modalPosterImg" src="" alt="Event Poster Preview" class="max-h-64 w-full object-contain" />
       </div>
 
       <p id="modalDesc" class="mt-4 text-sm leading-relaxed text-ink-muted">Artifact details go here.</p>
@@ -823,7 +791,7 @@
   <!-- ========================================================= -->
   <!-- FOOTER                                                    -->
   <!-- ========================================================= -->
-  <footer class="relative z-10 border-t border-slate-200/80 bg-white/90 py-8 text-center">
+  <footer class="relative z-10 border-t border-stone-300/80 bg-[#f6f4ef]/90 py-8 text-center">
     <p class="text-xs font-medium text-ink">Still learning. Still growing. Still becoming.</p>
     <p class="mt-1 font-mono text-[11px] text-ink-subtle">© 2026 Damia Qistina · Synced with GitHub (@dqstna) · Updated <span id="current-date">December 2026</span></p>
   </footer>
