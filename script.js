@@ -161,7 +161,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // 7. Artifact Category Filter & Pop-up Modal (With Your Real Posters, PDFs & YouTube Link)
+  // 7. Artifact Category Filter & Pop-up Modal (Pointing to images/ and artifacts/)
   const filterBtns = document.querySelectorAll(".filter-btn");
   const artItems = document.querySelectorAll(".art-item");
 
@@ -184,87 +184,52 @@ document.addEventListener("DOMContentLoaded", () => {
   const talksBySession = {
     talk1: {
       title: "Industry Talk 1: Creative Thinking (Dr. Zahari Othman)",
-      poster: "industry-talk.webp",
-      desc: "Held on 3 November 2026 at BK1, Block N28 with Dr. Zahari Othman (Director, Center for Teaching Thinking & Innovation, CenT-TI). Our Group 04 academic writing report explored Critical, Creative, Mathematical, and Scientific Thinking alongside Higher-Order Thinking Skills (HOTS) in real-time streaming QoS analytics.",
-      links: [
-        { label: "View Talk 1 Poster", url: "industry-talk.webp" },
-        { label: "Open Academic Writing PDF", url: "Academic Writing - DEE (2).pdf" },
-        { label: "GitHub Repository", url: "https://github.com/dqstna/semester1/tree/main/SCST1133%20-%20Data%20Engineering%20Ecosystem" }
-      ]
+      poster: "images/industry-talk.webp",
+      pdf: "artifacts/Academic Writing - DEE (2).pdf",
+      desc: "Held on 3 November 2026 at BK1, Block N28 with Dr. Zahari Othman (Director, Center for Teaching Thinking & Innovation, CenT-TI). Our Group 04 academic writing report explored Critical, Creative, Mathematical, and Scientific Thinking alongside Higher-Order Thinking Skills (HOTS) in real-time streaming QoS analytics."
     },
     talk2: {
       title: "Industry Talk 2: Case Study ORTECH (Muhammad Haziq)",
-      poster: "industry-talk-ortech.webp",
-      desc: "Held on 24 November 2026 at DK7, Block N24 with Mr. Muhammad Haziq (Manager, Analytics Engineering, ORTECH). Focused on how ORTECH modernizes legacy financial data infrastructure, upholds strict client confidentiality, and executes data engineering projects across 8 structured phases.",
-      links: [
-        { label: "View ORTECH Poster", url: "industry-talk-ortech.webp" },
-        { label: "Open Assignment 2 Report PDF", url: "DEE ASSIGNMENT REPORT 2.pdf" },
-        { label: "GitHub Repository", url: "https://github.com/dqstna/semester1/tree/main/SCST1133%20-%20Data%20Engineering%20Ecosystem" }
-      ]
+      poster: "images/industry-talk-ortech.webp",
+      pdf: "artifacts/DEE ASSIGNMENT REPORT 2.pdf",
+      desc: "Held on 24 November 2026 at DK7, Block N24 with Mr. Muhammad Haziq (Manager, Analytics Engineering, ORTECH). Focused on how ORTECH modernizes legacy financial data infrastructure, upholds strict client confidentiality, and executes data engineering projects across 8 structured phases."
     },
     talk3: {
       title: "Industry Talk 3: Upcoming Session (Future Outcome)",
       poster: "",
-      desc: "Scheduled for a later session in SCST1133. Reflections, event poster, and academic report will be uploaded here once the session concludes.",
-      links: [
-        { label: "View SCST1133 Folder on GitHub", url: "https://github.com/dqstna/semester1/tree/main/SCST1133%20-%20Data%20Engineering%20Ecosystem" }
-      ]
+      pdf: "",
+      desc: "Scheduled for a later session in SCST1133. Reflections, event poster, and academic report will be uploaded here once the session concludes."
     }
   };
 
   const artifactData = {
     industry_talks: {
-      badge: "INDUSTRY TALKS · GROUP 04",
+      badge: "INDUSTRY TALKS · POSTERS & PDFS",
       title: talksBySession.talk1.title,
       poster: talksBySession.talk1.poster,
-      desc: talksBySession.talk1.desc,
-      links: talksBySession.talk1.links
-    },
-    lifecycle_video: {
-      badge: "TOPIC 03 · TIKTOK CASE STUDY",
-      title: "Data Engineering Lifecycle: TikTok Case Study",
-      poster: "",
-      desc: "Group 04 video presentation and reference handout analyzing how TikTok processes massive real-time user engagement across the five stages of the data engineering lifecycle: generation, storage, ingestion, transformation, and serving.",
-      links: [
-        { label: "Watch Video on YouTube ↗", url: "https://youtu.be/gc1BRZ86O98?si=6Q-9xdnWf0S8-Rp8" },
-        { label: "Open Case Study Handout PDF", url: "case_study.pdf" }
-      ]
+      pdf: talksBySession.talk1.pdf,
+      desc: talksBySession.talk1.desc
     },
     figma_proj: {
       badge: "FUTURE OUTCOME · DESIGN THINKING",
       title: "Design Thinking & Figma Prototype",
       poster: "",
-      desc: "Upcoming SCST1133 project milestone. Once completed, this card will showcase our team's user empathy research, problem framing, and interactive Figma wireframes.",
-      links: [
-        { label: "View SCST1133 GitHub Repo", url: "https://github.com/dqstna/semester1/tree/main/SCST1133%20-%20Data%20Engineering%20Ecosystem" }
-      ]
+      pdf: "",
+      desc: "Upcoming SCST1133 project milestone. Once completed, this card will showcase our team's user empathy research, problem framing, and interactive Figma wireframes."
     },
     industry_visit: {
       badge: "FUTURE OUTCOME · FIELD OBSERVATION",
       title: "Industry Visit & Observations",
       poster: "",
-      desc: "Upcoming industry visit deliverable. Observations on enterprise cloud infrastructure, data teams, and real-world workflows will be documented here after the visit.",
-      links: [
-        { label: "View SCST1133 GitHub Repo", url: "https://github.com/dqstna/semester1/tree/main/SCST1133%20-%20Data%20Engineering%20Ecosystem" }
-      ]
+      pdf: "",
+      desc: "Upcoming industry visit deliverable. Observations on enterprise cloud infrastructure, data teams, and real-world workflows will be documented here after the visit."
     },
     data_lab: {
       badge: "FUTURE OUTCOME · DATA QUALITY",
       title: "Data Acquisition & Quality Lab",
       poster: "",
-      desc: "Upcoming lab module covering dataset sourcing, schema checks, cleaning missing or inconsistent records, and preparing reliable data for analytics.",
-      links: [
-        { label: "View SCST1133 GitHub Repo", url: "https://github.com/dqstna/semester1/tree/main/SCST1133%20-%20Data%20Engineering%20Ecosystem" }
-      ]
-    },
-    other_work: {
-      badge: "GITHUB ARCHIVE · @DQSTNA",
-      title: "Selected Coursework & Activity Logs",
-      poster: "",
-      desc: "Centralized GitHub archive containing Semester 1 lecture summaries, C++ problem-solving exercises, and Group 04 collaborative activity logs.",
-      links: [
-        { label: "Open Full Semester 1 Repository ↗", url: "https://github.com/dqstna/semester1" }
-      ]
+      pdf: "",
+      desc: "Upcoming lab module covering dataset sourcing, schema checks, cleaning missing or inconsistent records, and preparing reliable data for analytics."
     }
   };
 
@@ -276,27 +241,57 @@ document.addEventListener("DOMContentLoaded", () => {
   const modalLinks = document.getElementById("modalLinks");
   const modalPosterWrap = document.getElementById("modalPosterWrap");
   const modalPosterImg = document.getElementById("modalPosterImg");
+  const modalPdfWrap = document.getElementById("modalPdfWrap");
+  const modalPdfFrame = document.getElementById("modalPdfFrame");
   const talkTabs = document.getElementById("talkTabs");
   const talkTabBtns = document.querySelectorAll(".talk-tab-btn");
 
-  function setModalPoster(posterSrc) {
-    if (!modalPosterWrap || !modalPosterImg) return;
-    if (posterSrc) {
-      modalPosterImg.src = posterSrc;
-      modalPosterWrap.classList.remove("hidden");
-    } else {
-      modalPosterImg.src = "";
-      modalPosterWrap.classList.add("hidden");
+  function setModalMedia(posterSrc, pdfSrc) {
+    if (modalPosterWrap && modalPosterImg) {
+      if (posterSrc) {
+        modalPosterImg.src = posterSrc;
+        modalPosterWrap.classList.remove("hidden");
+      } else {
+        modalPosterImg.src = "";
+        modalPosterWrap.classList.add("hidden");
+      }
     }
-  }
 
-  function renderModalLinks(links) {
-    modalLinks.innerHTML = links
-      .map(
-        (l) =>
-          `<a href="${l.url}" target="_blank" rel="noopener noreferrer" class="wow-btn inline-flex items-center justify-center rounded-full bg-berry-deep px-5 py-2.5 text-xs font-bold text-white hover:bg-berry">${l.label} →</a>`
-      )
-      .join("");
+    if (modalPdfWrap && modalPdfFrame) {
+      modalPdfFrame.src = "";
+      modalPdfWrap.classList.add("hidden");
+    }
+
+    const buttons = [];
+    if (posterSrc) {
+      buttons.push(
+        `<a href="${posterSrc}" target="_blank" rel="noopener noreferrer" class="wow-btn inline-flex items-center justify-center rounded-full border border-plum-deep bg-plum-soft px-4 py-2 text-xs font-bold text-plum-deep hover:bg-plum-deep hover:text-white">Open Full Poster ↗</a>`
+      );
+    }
+    if (pdfSrc) {
+      buttons.push(
+        `<button type="button" id="previewPdfBtn" class="wow-btn inline-flex items-center justify-center rounded-full bg-berry-deep px-4 py-2 text-xs font-bold text-white hover:bg-berry">Preview PDF Here</button>`,
+        `<a href="${pdfSrc}" target="_blank" rel="noopener noreferrer" class="wow-btn inline-flex items-center justify-center rounded-full border border-berry-deep bg-rose-50 px-4 py-2 text-xs font-bold text-berry-deep hover:bg-berry-deep hover:text-white">Open PDF in New Tab ↗</a>`
+      );
+    }
+
+    modalLinks.innerHTML = buttons.join("");
+
+    const previewPdfBtn = document.getElementById("previewPdfBtn");
+    if (previewPdfBtn && pdfSrc && modalPdfWrap && modalPdfFrame) {
+      previewPdfBtn.addEventListener("click", () => {
+        const isHidden = modalPdfWrap.classList.contains("hidden");
+        if (isHidden) {
+          modalPdfFrame.src = pdfSrc;
+          modalPdfWrap.classList.remove("hidden");
+          previewPdfBtn.textContent = "Hide PDF Preview";
+        } else {
+          modalPdfFrame.src = "";
+          modalPdfWrap.classList.add("hidden");
+          previewPdfBtn.textContent = "Preview PDF Here";
+        }
+      });
+    }
   }
 
   function selectTalkSession(key) {
@@ -304,8 +299,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!s) return;
     modalTitle.textContent = s.title;
     modalDesc.textContent = s.desc;
-    setModalPoster(s.poster);
-    renderModalLinks(s.links);
+    setModalMedia(s.poster, s.pdf);
 
     talkTabBtns.forEach((b) => {
       const active = b.dataset.talk === key;
@@ -323,8 +317,10 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   artItems.forEach((card) => {
+    const id = card.dataset.artifactId;
+    if (!id) return;
+
     card.addEventListener("click", () => {
-      const id = card.dataset.artifactId;
       const info = artifactData[id];
       if (!info) return;
 
@@ -338,8 +334,7 @@ document.addEventListener("DOMContentLoaded", () => {
         talkTabs.classList.remove("flex");
         modalTitle.textContent = info.title;
         modalDesc.textContent = info.desc;
-        setModalPoster(info.poster);
-        renderModalLinks(info.links);
+        setModalMedia(info.poster, info.pdf);
       }
 
       modal.classList.remove("hidden");
@@ -347,16 +342,18 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
+  function closeArtModal() {
+    if (!modal) return;
+    modal.classList.add("hidden");
+    modal.classList.remove("flex");
+    if (modalPdfFrame) modalPdfFrame.src = "";
+    if (modalPdfWrap) modalPdfWrap.classList.add("hidden");
+  }
+
   if (closeModal && modal) {
-    closeModal.addEventListener("click", () => {
-      modal.classList.add("hidden");
-      modal.classList.remove("flex");
-    });
+    closeModal.addEventListener("click", closeArtModal);
     modal.addEventListener("click", (e) => {
-      if (e.target === modal) {
-        modal.classList.add("hidden");
-        modal.classList.remove("flex");
-      }
+      if (e.target === modal) closeArtModal();
     });
   }
 
@@ -459,18 +456,18 @@ document.addEventListener("DOMContentLoaded", () => {
     let height = (canvas.height = window.innerHeight);
 
     const palette = ["#9d174d", "#5b21b6", "#059669", "#d97706"];
-    const nodeCount = Math.min(36, Math.floor((width * height) / 36000));
-    const maxLinkDist = 140;
-    const cursorLinkDist = 170;
+    const nodeCount = Math.min(38, Math.floor((width * height) / 34000));
+    const maxLinkDist = 145;
+    const cursorLinkDist = 175;
 
     const pointer = { x: -9999, y: -9999, active: false };
 
     const nodes = Array.from({ length: nodeCount }, (_, i) => ({
       x: Math.random() * width,
       y: Math.random() * height,
-      vx: (Math.random() - 0.5) * 0.42,
-      vy: (Math.random() - 0.5) * 0.42,
-      r: 2 + Math.random() * 1.5,
+      vx: (Math.random() - 0.5) * 0.45,
+      vy: (Math.random() - 0.5) * 0.45,
+      r: 2 + Math.random() * 1.6,
       color: palette[i % palette.length]
     }));
 
@@ -512,7 +509,6 @@ document.addEventListener("DOMContentLoaded", () => {
           if (a.y <= 0 || a.y >= height) a.vy *= -1;
         }
 
-        // Connect nearby nodes (Data Pipeline edges)
         for (let j = i + 1; j < nodes.length; j++) {
           const b = nodes[j];
           const dx = a.x - b.x;
@@ -532,7 +528,6 @@ document.addEventListener("DOMContentLoaded", () => {
           }
         }
 
-        // Connect nodes to mouse cursor
         if (pointer.active) {
           const cdx = a.x - pointer.x;
           const cdy = a.y - pointer.y;
@@ -551,7 +546,6 @@ document.addEventListener("DOMContentLoaded", () => {
           }
         }
 
-        // Draw node point
         ctx.beginPath();
         ctx.fillStyle = a.color;
         ctx.globalAlpha = isDark ? 0.75 : 0.45;
