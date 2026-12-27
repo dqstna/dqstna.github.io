@@ -185,7 +185,7 @@ document.addEventListener("DOMContentLoaded", () => {
     talk1: {
       title: "Industry Talk 1: Creative Thinking (Dr. Zahari Othman)",
       poster: "images/industry-talk.webp",
-      pdf: "artifacts/Academic Writing - DEE (2).pdf",
+      pdf: "artifacts/Academic Writing - DEE.pdf",
       desc: "Held on 3 November 2026 at BK1, Block N28 with Dr. Zahari Othman (Director, Center for Teaching Thinking & Innovation, CenT-TI). Our Group 04 academic writing report explored Critical, Creative, Mathematical, and Scientific Thinking alongside Higher-Order Thinking Skills (HOTS) in real-time streaming QoS analytics."
     },
     talk2: {
