@@ -76,7 +76,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  const todaysQuote = quotesByDay[dayName] || quotesByDay.Friday;
+  const todaysQuote = quotesByDay[dayName] || quotesByDay.Sunday;
   const quoteTextEl = document.getElementById("dailyQuoteText");
   const quoteAuthorEl = document.getElementById("quoteAuthor");
   if (quoteTextEl) quoteTextEl.textContent = `“${todaysQuote.text}”`;
@@ -161,7 +161,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // 7. Artifact Category Filter & Pop-up Modal
+  // 7. Artifact Category Filter & Pop-up Modal (With Your Real Posters, PDFs & YouTube Link)
   const filterBtns = document.querySelectorAll(".filter-btn");
   const artItems = document.querySelectorAll(".art-item");
 
@@ -170,10 +170,10 @@ document.addEventListener("DOMContentLoaded", () => {
       const filter = btn.dataset.filter;
       filterBtns.forEach((b) => {
         b.classList.remove("bg-ink", "text-white");
-        b.classList.add("bg-white", "text-ink-muted", "border", "border-slate-200");
+        b.classList.add("bg-[#faf8f5]", "text-ink-muted", "border", "border-stone-300");
       });
       btn.classList.add("bg-ink", "text-white");
-      btn.classList.remove("bg-white", "text-ink-muted", "border", "border-slate-200");
+      btn.classList.remove("bg-[#faf8f5]", "text-ink-muted", "border", "border-stone-300");
 
       artItems.forEach((item) => {
         item.classList.toggle("hidden", !(filter === "all" || item.dataset.cat === filter));
@@ -183,60 +183,88 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const talksBySession = {
     talk1: {
-      title: "Industry Talk 1",
-      desc: "Summary and key reflections from Industry Talk 1 on creative thinking and problem framing in tech.",
-      links: [{ label: "View Talk 1 Notes on GitHub", url: "https://github.com/dqstna/semester1/tree/main/SCST1133%20-%20Data%20Engineering%20Ecosystem" }]
+      title: "Industry Talk 1: Creative Thinking (Dr. Zahari Othman)",
+      poster: "industry-talk.webp",
+      desc: "Held on 3 November 2026 at BK1, Block N28 with Dr. Zahari Othman (Director, Center for Teaching Thinking & Innovation, CenT-TI). Our Group 04 academic writing report explored Critical, Creative, Mathematical, and Scientific Thinking alongside Higher-Order Thinking Skills (HOTS) in real-time streaming QoS analytics.",
+      links: [
+        { label: "View Talk 1 Poster", url: "industry-talk.webp" },
+        { label: "Open Academic Writing PDF", url: "Academic Writing - DEE (2).pdf" },
+        { label: "GitHub Repository", url: "https://github.com/dqstna/semester1/tree/main/SCST1133%20-%20Data%20Engineering%20Ecosystem" }
+      ]
     },
     talk2: {
-      title: "Industry Talk 2",
-      desc: "Summary and key reflections from Industry Talk 2 on analytics engineering workflows in industry.",
-      links: [{ label: "View Talk 2 Notes on GitHub", url: "https://github.com/dqstna/semester1/tree/main/SCST1133%20-%20Data%20Engineering%20Ecosystem" }]
+      title: "Industry Talk 2: Case Study ORTECH (Muhammad Haziq)",
+      poster: "industry-talk-ortech.webp",
+      desc: "Held on 24 November 2026 at DK7, Block N24 with Mr. Muhammad Haziq (Manager, Analytics Engineering, ORTECH). Focused on how ORTECH modernizes legacy financial data infrastructure, upholds strict client confidentiality, and executes data engineering projects across 8 structured phases.",
+      links: [
+        { label: "View ORTECH Poster", url: "industry-talk-ortech.webp" },
+        { label: "Open Assignment 2 Report PDF", url: "DEE ASSIGNMENT REPORT 2.pdf" },
+        { label: "GitHub Repository", url: "https://github.com/dqstna/semester1/tree/main/SCST1133%20-%20Data%20Engineering%20Ecosystem" }
+      ]
     },
     talk3: {
-      title: "Industry Talk 3",
-      desc: "Summary and key reflections from Industry Talk 3 on modern data pipelines and career readiness.",
-      links: [{ label: "View Talk 3 Notes on GitHub", url: "https://github.com/dqstna/semester1/tree/main/SCST1133%20-%20Data%20Engineering%20Ecosystem" }]
+      title: "Industry Talk 3: Upcoming Session (Future Outcome)",
+      poster: "",
+      desc: "Scheduled for a later session in SCST1133. Reflections, event poster, and academic report will be uploaded here once the session concludes.",
+      links: [
+        { label: "View SCST1133 Folder on GitHub", url: "https://github.com/dqstna/semester1/tree/main/SCST1133%20-%20Data%20Engineering%20Ecosystem" }
+      ]
     }
   };
 
   const artifactData = {
-    figma_proj: {
-      badge: "DESIGN & FIGMA",
-      title: "Figma Prototype & Empathize Project",
-      desc: "Identified a real user problem, structured a user-centered solution through empathy mapping, and created interactive wireframes in Figma.",
-      links: [
-        { label: "View Project on GitHub", url: "https://github.com/dqstna/semester1/tree/main/SCST1133%20-%20Data%20Engineering%20Ecosystem" }
-      ]
-    },
     industry_talks: {
-      badge: "INDUSTRY TALKS",
-      title: "Industry Talk 1",
+      badge: "INDUSTRY TALKS · GROUP 04",
+      title: talksBySession.talk1.title,
+      poster: talksBySession.talk1.poster,
       desc: talksBySession.talk1.desc,
       links: talksBySession.talk1.links
     },
-    industry_visit: {
-      badge: "INDUSTRY VISIT",
-      title: "Industry Visit & Observations",
-      desc: "Documented observations from our industry visit, connecting classroom theory in data engineering and cloud computing to real enterprise environments.",
-      links: [{ label: "View Visit Report on GitHub", url: "https://github.com/dqstna/semester1/tree/main/SCST1133%20-%20Data%20Engineering%20Ecosystem" }]
-    },
     lifecycle_video: {
-      badge: "LIFECYCLE VIDEO",
-      title: "Data Engineering Lifecycle Video",
-      desc: "Walked through the five stages of the data engineering lifecycle—generation, storage, ingestion, transformation, and serving.",
-      links: [{ label: "View Materials on GitHub", url: "https://github.com/dqstna/semester1/tree/main/SCST1133%20-%20Data%20Engineering%20Ecosystem" }]
+      badge: "TOPIC 03 · TIKTOK CASE STUDY",
+      title: "Data Engineering Lifecycle: TikTok Case Study",
+      poster: "",
+      desc: "Group 04 video presentation and reference handout analyzing how TikTok processes massive real-time user engagement across the five stages of the data engineering lifecycle: generation, storage, ingestion, transformation, and serving.",
+      links: [
+        { label: "Watch Video on YouTube ↗", url: "https://youtu.be/gc1BRZ86O98?si=6Q-9xdnWf0S8-Rp8" },
+        { label: "Open Case Study Handout PDF", url: "case_study.pdf" }
+      ]
     },
-    cloud_lab: {
-      badge: "SCSE1013 · SCST1053",
-      title: "C++ Problem Solving & Cloud Labs",
-      desc: "Hands-on programming exercises in C++ covering control structures, functions, and arrays alongside foundational cloud computing architecture labs.",
-      links: [{ label: "Open Coding Exercises", url: "https://github.com/dqstna/semester1/tree/main/SCSE1013%20-%20Fundamental%20Programming%20Concept/Exercises" }]
+    figma_proj: {
+      badge: "FUTURE OUTCOME · DESIGN THINKING",
+      title: "Design Thinking & Figma Prototype",
+      poster: "",
+      desc: "Upcoming SCST1133 project milestone. Once completed, this card will showcase our team's user empathy research, problem framing, and interactive Figma wireframes.",
+      links: [
+        { label: "View SCST1133 GitHub Repo", url: "https://github.com/dqstna/semester1/tree/main/SCST1133%20-%20Data%20Engineering%20Ecosystem" }
+      ]
+    },
+    industry_visit: {
+      badge: "FUTURE OUTCOME · FIELD OBSERVATION",
+      title: "Industry Visit & Observations",
+      poster: "",
+      desc: "Upcoming industry visit deliverable. Observations on enterprise cloud infrastructure, data teams, and real-world workflows will be documented here after the visit.",
+      links: [
+        { label: "View SCST1133 GitHub Repo", url: "https://github.com/dqstna/semester1/tree/main/SCST1133%20-%20Data%20Engineering%20Ecosystem" }
+      ]
+    },
+    data_lab: {
+      badge: "FUTURE OUTCOME · DATA QUALITY",
+      title: "Data Acquisition & Quality Lab",
+      poster: "",
+      desc: "Upcoming lab module covering dataset sourcing, schema checks, cleaning missing or inconsistent records, and preparing reliable data for analytics.",
+      links: [
+        { label: "View SCST1133 GitHub Repo", url: "https://github.com/dqstna/semester1/tree/main/SCST1133%20-%20Data%20Engineering%20Ecosystem" }
+      ]
     },
     other_work: {
-      badge: "COURSEWORK",
-      title: "Discrete Structure & System Notes",
-      desc: "Supporting coursework exercises, mathematical logic practice, Boolean circuits, and computer organization summaries.",
-      links: [{ label: "View Notes on GitHub", url: "https://github.com/dqstna/semester1" }]
+      badge: "GITHUB ARCHIVE · @DQSTNA",
+      title: "Selected Coursework & Activity Logs",
+      poster: "",
+      desc: "Centralized GitHub archive containing Semester 1 lecture summaries, C++ problem-solving exercises, and Group 04 collaborative activity logs.",
+      links: [
+        { label: "Open Full Semester 1 Repository ↗", url: "https://github.com/dqstna/semester1" }
+      ]
     }
   };
 
@@ -246,8 +274,21 @@ document.addEventListener("DOMContentLoaded", () => {
   const modalTitle = document.getElementById("modalTitle");
   const modalDesc = document.getElementById("modalDesc");
   const modalLinks = document.getElementById("modalLinks");
+  const modalPosterWrap = document.getElementById("modalPosterWrap");
+  const modalPosterImg = document.getElementById("modalPosterImg");
   const talkTabs = document.getElementById("talkTabs");
   const talkTabBtns = document.querySelectorAll(".talk-tab-btn");
+
+  function setModalPoster(posterSrc) {
+    if (!modalPosterWrap || !modalPosterImg) return;
+    if (posterSrc) {
+      modalPosterImg.src = posterSrc;
+      modalPosterWrap.classList.remove("hidden");
+    } else {
+      modalPosterImg.src = "";
+      modalPosterWrap.classList.add("hidden");
+    }
+  }
 
   function renderModalLinks(links) {
     modalLinks.innerHTML = links
@@ -263,6 +304,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!s) return;
     modalTitle.textContent = s.title;
     modalDesc.textContent = s.desc;
+    setModalPoster(s.poster);
     renderModalLinks(s.links);
 
     talkTabBtns.forEach((b) => {
@@ -296,6 +338,7 @@ document.addEventListener("DOMContentLoaded", () => {
         talkTabs.classList.remove("flex");
         modalTitle.textContent = info.title;
         modalDesc.textContent = info.desc;
+        setModalPoster(info.poster);
         renderModalLinks(info.links);
       }
 
@@ -416,18 +459,18 @@ document.addEventListener("DOMContentLoaded", () => {
     let height = (canvas.height = window.innerHeight);
 
     const palette = ["#9d174d", "#5b21b6", "#059669", "#d97706"];
-    const nodeCount = Math.min(38, Math.floor((width * height) / 34000));
-    const maxLinkDist = 145;
-    const cursorLinkDist = 175;
+    const nodeCount = Math.min(36, Math.floor((width * height) / 36000));
+    const maxLinkDist = 140;
+    const cursorLinkDist = 170;
 
     const pointer = { x: -9999, y: -9999, active: false };
 
     const nodes = Array.from({ length: nodeCount }, (_, i) => ({
       x: Math.random() * width,
       y: Math.random() * height,
-      vx: (Math.random() - 0.5) * 0.45,
-      vy: (Math.random() - 0.5) * 0.45,
-      r: 2 + Math.random() * 1.6,
+      vx: (Math.random() - 0.5) * 0.42,
+      vy: (Math.random() - 0.5) * 0.42,
+      r: 2 + Math.random() * 1.5,
       color: palette[i % palette.length]
     }));
 
@@ -477,7 +520,7 @@ document.addEventListener("DOMContentLoaded", () => {
           const dist = Math.hypot(dx, dy);
 
           if (dist < maxLinkDist) {
-            const alpha = (1 - dist / maxLinkDist) * (isDark ? 0.28 : 0.18);
+            const alpha = (1 - dist / maxLinkDist) * (isDark ? 0.28 : 0.14);
             ctx.beginPath();
             ctx.strokeStyle = isDark
               ? `rgba(167, 139, 250, ${alpha.toFixed(3)})`
@@ -496,7 +539,7 @@ document.addEventListener("DOMContentLoaded", () => {
           const cdist = Math.hypot(cdx, cdy);
 
           if (cdist < cursorLinkDist) {
-            const alpha = (1 - cdist / cursorLinkDist) * (isDark ? 0.45 : 0.32);
+            const alpha = (1 - cdist / cursorLinkDist) * (isDark ? 0.45 : 0.24);
             ctx.beginPath();
             ctx.strokeStyle = isDark
               ? `rgba(244, 114, 182, ${alpha.toFixed(3)})`
@@ -511,7 +554,7 @@ document.addEventListener("DOMContentLoaded", () => {
         // Draw node point
         ctx.beginPath();
         ctx.fillStyle = a.color;
-        ctx.globalAlpha = isDark ? 0.75 : 0.55;
+        ctx.globalAlpha = isDark ? 0.75 : 0.45;
         ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
         ctx.fill();
         ctx.globalAlpha = 1;
@@ -526,31 +569,11 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 });
 
-// Global Functions for Modals & Course Detail Views
+// Global Function for Education Modal
 function openEduModal() {
   const eduModal = document.getElementById("eduModal");
   if (eduModal) {
     eduModal.classList.remove("hidden");
     eduModal.classList.add("flex");
   }
-}
-
-function goToSection(sectionId) {
-  const mainHome = document.getElementById("mainHomeContainer");
-  const allSections = document.querySelectorAll(".subject-section");
-  if (mainHome) mainHome.classList.add("hidden");
-  allSections.forEach((sec) => sec.classList.add("hidden"));
-
-  const target = document.getElementById(sectionId);
-  if (target) {
-    target.classList.remove("hidden");
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }
-}
-
-function goBackHome() {
-  const mainHome = document.getElementById("mainHomeContainer");
-  const allSections = document.querySelectorAll(".subject-section");
-  allSections.forEach((sec) => sec.classList.add("hidden"));
-  if (mainHome) mainHome.classList.remove("hidden");
 }
