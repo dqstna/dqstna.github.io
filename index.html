@@ -363,7 +363,7 @@
       </div>
     </section>
 
-    <!-- 2. LEARNING JOURNEY SECTION (SCST1133 Topics — Same Structure as Syamimi's) -->
+    <!-- 2. LEARNING JOURNEY SECTION (SCST1133 Topics) -->
     <section id="journey" class="reveal-item rounded-3xl border border-stone-300/80 bg-[#faf8f5]/95 p-8 shadow-xs md:p-10">
       <div>
         <span class="inline-flex items-center gap-1.5 rounded-full border border-purple-200/90 bg-purple-50/75 px-3 py-1 text-xs font-semibold text-purple-900">
@@ -455,13 +455,13 @@
       </div>
     </section>
 
-    <!-- 3. WORK & EVIDENCE SECTION (With Category Filters, Deck Mode & Modals) -->
+    <!-- 3. WORK & EVIDENCE SECTION -->
     <section id="work" class="reveal-item rounded-3xl border border-stone-300/80 bg-[#faf8f5]/95 p-8 shadow-xs md:p-10">
       <div class="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
         <div>
           <span class="font-mono text-xs font-bold tracking-wider text-emerald-800 uppercase">COURSEWORK ARTIFACTS</span>
           <h2 class="mt-1 font-display text-2xl font-bold text-ink sm:text-3xl">Work &amp; Evidence</h2>
-          <p class="mt-1 text-sm text-ink-muted">Filter deliverables by category or click any card to inspect posters, reports, and videos.</p>
+          <p class="mt-1 text-sm text-ink-muted">Filter deliverables by category or click any card to view posters, PDFs, and videos directly.</p>
         </div>
 
         <!-- Filter & Deck Controls -->
@@ -480,7 +480,7 @@
       </div>
 
       <div id="artifactsGrid" class="artifacts-grid mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        <!-- Artifact 1: Industry Talks (Talk 1 & Talk 2 Completed, Talk 3 Future) -->
+        <!-- Artifact 1: Industry Talks (Direct Poster & PDF Viewer Buttons) -->
         <article role="button" tabindex="0" data-artifact-id="industry_talks" data-cat="talks" class="clean-card art-item flex cursor-pointer flex-col justify-between rounded-2xl p-5">
           <div>
             <div class="flex items-center justify-between gap-2">
@@ -488,16 +488,16 @@
               <span class="font-mono text-[10px] text-ink-subtle">TALK 1 · 2 · 3</span>
             </div>
             <h3 class="mt-3 font-display text-base font-bold text-ink">Industry Talks &amp; Academic Writing</h3>
-            <p class="mt-1.5 text-xs leading-relaxed text-ink-muted">Completed reports &amp; posters for Dr. Zahari Othman (Creative Thinking) and Mr. Muhammad Haziq (ORTECH), plus Talk 3 upcoming.</p>
+            <p class="mt-1.5 text-xs leading-relaxed text-ink-muted">View posters and academic writing PDFs for Dr. Zahari Othman (Creative Thinking) and Mr. Muhammad Haziq (ORTECH).</p>
           </div>
           <div class="mt-4 flex items-center justify-between border-t border-stone-200/80 pt-3 font-mono text-xs font-bold text-plum-deep">
-            <span>2 Completed · 1 Upcoming</span>
+            <span>Poster &amp; PDF Viewer</span>
             <span>Open Talks →</span>
           </div>
         </article>
 
-        <!-- Artifact 2: Data Engineering Lifecycle Video (TikTok Case Study) -->
-        <article role="button" tabindex="0" data-artifact-id="lifecycle_video" data-cat="lifecycle" class="clean-card art-item flex cursor-pointer flex-col justify-between rounded-2xl p-5">
+        <!-- Artifact 2: Data Engineering Lifecycle Video (Direct YouTube Link!) -->
+        <a href="https://youtu.be/gc1BRZ86O98?si=6Q-9xdnWf0S8-Rp8" target="_blank" rel="noopener noreferrer" data-cat="lifecycle" class="clean-card art-item flex cursor-pointer flex-col justify-between rounded-2xl p-5">
           <div>
             <div class="flex items-center justify-between gap-2">
               <span class="rounded-full bg-teal-100/80 px-2.5 py-0.5 font-mono text-[10px] font-bold text-teal-800">LIFECYCLE VIDEO</span>
@@ -507,10 +507,10 @@
             <p class="mt-1.5 text-xs leading-relaxed text-ink-muted">Group 04 video presentation analyzing TikTok's real-time recommendation data flow across all five lifecycle stages.</p>
           </div>
           <div class="mt-4 flex items-center justify-between border-t border-stone-200/80 pt-3 font-mono text-xs font-bold text-teal-800">
-            <span>Completed · Video + PDF</span>
-            <span>Watch &amp; Inspect →</span>
+            <span>Direct Video Link</span>
+            <span>Watch on YouTube ↗</span>
           </div>
-        </article>
+        </a>
 
         <!-- Artifact 3: Figma Project (Future Outcome) -->
         <article role="button" tabindex="0" data-artifact-id="figma_proj" data-cat="project" class="clean-card art-item flex cursor-pointer flex-col justify-between rounded-2xl p-5">
@@ -552,7 +552,7 @@
               <span class="font-mono text-[10px] text-ink-subtle">CLEANING · ETL</span>
             </div>
             <h3 class="mt-3 font-display text-base font-bold text-ink">Data Acquisition &amp; Quality Lab</h3>
-            <p class="mt-1.5 text-xs leading-relaxed text-ink-muted">Upcoming hands-on lab on dataset ingestion, schema validation, handling missing values, and data quality checks.</p>
+            <p class="mt-1.5 text-xs leading-relaxed text-ink-muted">Upcoming lab module covering dataset sourcing, schema validation, handling missing values, and data quality checks.</p>
           </div>
           <div class="mt-4 flex items-center justify-between border-t border-stone-200/80 pt-3 font-mono text-xs font-bold text-emerald-800">
             <span>Upcoming Milestone</span>
@@ -560,25 +560,25 @@
           </div>
         </article>
 
-        <!-- Artifact 6: Selected Coursework Repository -->
-        <article role="button" tabindex="0" data-artifact-id="other_work" data-cat="data" class="clean-card art-item flex cursor-pointer flex-col justify-between rounded-2xl p-5">
+        <!-- Artifact 6: Selected Coursework (Reserved Slot) -->
+        <article data-cat="data" class="clean-card art-item flex flex-col justify-between rounded-2xl border-dashed p-5 opacity-75">
           <div>
             <div class="flex items-center justify-between gap-2">
-              <span class="rounded-full pill-sage px-2.5 py-0.5 font-mono text-[10px] font-bold">REPOSITORY</span>
-              <span class="font-mono text-[10px] text-ink-subtle">GITHUB · NOTES</span>
+              <span class="rounded-full pill-sage px-2.5 py-0.5 font-mono text-[10px] font-bold">RESERVED SLOT</span>
+              <span class="font-mono text-[10px] text-ink-subtle">TO BE ADDED</span>
             </div>
-            <h3 class="mt-3 font-display text-base font-bold text-ink">Selected Coursework &amp; Activity Logs</h3>
-            <p class="mt-1.5 text-xs leading-relaxed text-ink-muted">Version-controlled semester notes, C++ programming exercises, and Group 04 GitHub activity logs.</p>
+            <h3 class="mt-3 font-display text-base font-bold text-ink">Selected Coursework</h3>
+            <p class="mt-1.5 text-xs leading-relaxed text-ink-muted">Space reserved for upcoming SCST1133 deliverables.</p>
           </div>
-          <div class="mt-4 flex items-center justify-between border-t border-stone-200/80 pt-3 font-mono text-xs font-bold text-mint-deep">
-            <span>@dqstna/semester1</span>
-            <span>Inspect Archive →</span>
+          <div class="mt-4 flex items-center justify-between border-t border-stone-200/80 pt-3 font-mono text-xs font-semibold text-ink-subtle">
+            <span>Pending Upload</span>
+            <span>—</span>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- 4. IMPROVISED REFLECTION SECTION (4 Structured Cards Matching & Improving on Syamimi's Style) -->
+    <!-- 4. IMPROVISED REFLECTION SECTION -->
     <section id="reflection" class="reveal-item rounded-3xl border border-stone-300/80 bg-[#faf8f5]/95 p-8 shadow-xs md:p-10">
       <div>
         <span class="inline-flex items-center gap-1.5 rounded-full border border-amber-200/90 bg-amber-50/75 px-3 py-1 text-xs font-semibold text-amber-900">
@@ -623,7 +623,7 @@
               Mr. Muhammad Haziq’s case study on ORTECH showed that enterprise data engineering is built on trust, strict client confidentiality, and structured execution—not just technical pipelines alone.
             </p>
             <p class="mt-2 text-xs leading-relaxed text-ink-muted">
-              Studying ORTECH’s 8-step delivery lifecycle—from Engagement and Discovery to Build, Validation, and Closure—taught our team how clear scope definition and GitHub activity logs keep multi-member assignments aligned.
+              Studying ORTECH’s 8-step delivery lifecycle—from Engagement and Discovery to Build, Validation, and Closure—taught our team how clear scope definition and structured task logs keep multi-member assignments aligned.
             </p>
           </div>
           <div class="mt-4 rounded-xl border border-amber-200/80 bg-amber-50/55 p-3">
@@ -665,7 +665,7 @@
               While our Design Thinking Figma prototype, Data Acquisition &amp; Quality Lab, Industry Visit, and Industry Talk 3 are scheduled for upcoming weeks, the analytical habits built in Semester 1 have prepared me for them.
             </p>
             <p class="mt-2 text-xs leading-relaxed text-ink-muted">
-              My goal for these upcoming deliverables is to combine user-centered design empathy with rigorous data validation and version-controlled documentation on GitHub.
+              My goal for these upcoming deliverables is to combine user-centered design empathy with rigorous data validation and clean documentation.
             </p>
           </div>
           <div class="mt-4 rounded-xl border border-rose-200/80 bg-rose-50/55 p-3">
@@ -694,7 +694,7 @@
           <span class="font-mono text-[10px] font-bold text-emerald-700 uppercase">02 · SKILLS DEVELOPED</span>
           <h3 class="mt-1.5 font-display text-base font-bold text-ink">Technical &amp; Collaborative Growth</h3>
           <p class="mt-2 text-xs leading-relaxed text-ink-muted">
-            Improved structured programming in C++ and HTML5, GitHub activity logging, academic technical writing, and visual case-study presentation.
+            Improved structured programming in C++ and HTML5, academic technical writing, project planning, and visual case-study presentation.
           </p>
         </div>
 
@@ -755,10 +755,10 @@
   </div>
 
   <!-- ========================================================= -->
-  <!-- ARTIFACT DETAIL MODAL                                     -->
+  <!-- ARTIFACT DETAIL MODAL (With Direct Poster & PDF Preview)  -->
   <!-- ========================================================= -->
   <div id="artModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/55 p-4 backdrop-blur-xs">
-    <div class="relative max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-3xl border border-stone-300 bg-[#faf8f5] p-6 shadow-2xl sm:p-8">
+    <div class="relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-stone-300 bg-[#faf8f5] p-6 shadow-2xl sm:p-8">
       <button id="closeModal" type="button" class="wow-btn absolute right-5 top-5 rounded-full border border-rose-200 bg-rose-50 p-2 text-berry-deep hover:bg-rose-100" aria-label="Close modal">
         <i data-lucide="x" class="h-4 w-4"></i>
       </button>
@@ -773,13 +773,20 @@
         <button type="button" data-talk="talk3" class="talk-tab-btn wow-btn rounded-full border border-plum-petal bg-plum-soft px-4 py-1.5 font-mono text-xs font-semibold text-plum-deep">Talk 3: Future</button>
       </div>
 
-      <!-- Optional Poster Preview -->
+      <!-- Direct Poster Preview -->
       <div id="modalPosterWrap" class="mt-4 hidden overflow-hidden rounded-2xl border border-stone-300 bg-stone-100">
-        <img id="modalPosterImg" src="" alt="Event Poster Preview" class="max-h-64 w-full object-contain" />
+        <img id="modalPosterImg" src="" alt="Event Poster" class="max-h-80 w-full object-contain" />
       </div>
 
       <p id="modalDesc" class="mt-4 text-sm leading-relaxed text-ink-muted">Artifact details go here.</p>
-      <div id="modalLinks" class="mt-6 flex flex-wrap gap-3"></div>
+
+      <!-- Direct Action Buttons (Poster + PDF) -->
+      <div id="modalLinks" class="mt-5 flex flex-wrap gap-3"></div>
+
+      <!-- Inline PDF Reader Toggle Frame -->
+      <div id="modalPdfWrap" class="mt-4 hidden overflow-hidden rounded-2xl border border-stone-300 bg-white">
+        <iframe id="modalPdfFrame" src="" title="PDF Report Preview" class="h-96 w-full"></iframe>
+      </div>
     </div>
   </div>
 
