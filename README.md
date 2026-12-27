@@ -25,7 +25,7 @@ This repository contains **WORK-IN-PROGRESS CLOSED SOURCE CODE** published stric
 
 ## 📩 CONTACT & INQUIRIES:
 For permissions, licensing, or hiring opportunities:
-* ✉️ **Email:** (mailto:damia.qistina@graduate.utm.my)
+* ✉️ **Email:** (damia.qistina@graduate.utm.my)
 
 ---
 
