@@ -1,5 +1,5 @@
 /* =========================================================
-   BASE & VARIABLES (EYE-COMFORT WARM STONE LIGHT MODE)
+   BASE & VARIABLES (TONED-DOWN WARM STONE LIGHT MODE)
    ========================================================= */
 :root {
   --sage-light: #e7f4ee;
@@ -333,7 +333,7 @@ body {
 }
 
 /* =========================================================
-   DARK MODE THEME (html.dark)
+   DARK MODE THEME (ORIGINAL DARK THEME RESTORED)
    ========================================================= */
 html.dark body {
   background-color: #0f0e17;
@@ -389,12 +389,18 @@ html.dark .clean-card::after {
 html.dark .bg-\[\#faf8f5\],
 html.dark .bg-\[\#faf8f5\]\/95,
 html.dark .bg-\[\#f3f0ea\]\/75,
-html.dark .bg-\[\#f3f0ea\]\/80 {
+html.dark .bg-\[\#f3f0ea\]\/80,
+html.dark .bg-slate-50\/60,
+html.dark .bg-slate-50\/70,
+html.dark .bg-slate-50\/80,
+html.dark .bg-white,
+html.dark .bg-white\/95 {
   background-color: #201d33 !important;
   border-color: rgba(255, 255, 255, 0.08) !important;
 }
 
 html.dark .bg-amber-50\/45,
+html.dark .bg-amber-50\/50,
 html.dark .bg-amber-50\/55 {
   background-color: rgba(245, 158, 11, 0.1) !important;
   border-color: rgba(245, 158, 11, 0.25) !important;
